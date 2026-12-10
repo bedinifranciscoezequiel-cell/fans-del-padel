@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c2d"><title>Fans del Pádel</title>
+<style>
+:root{--navy:#101c2d;--blue:#1687d9;--lime:#c9f36a;--ink:#172333;--muted:#6d7b8b;--line:#e5ebf1;--bg:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#101c2d,#173b5d);color:white;padding:19px 16px 14px;position:sticky;top:0;z-index:4}
+.wrap{max-width:980px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.ball{width:43px;height:43px;border-radius:50%;background:var(--lime);color:#142337;display:grid;place-items:center;font-size:22px;font-weight:900}
+h1{font-size:21px;line-height:1;margin:0;letter-spacing:-.5px}.sub{font-size:11px;color:#c6d8e8;margin-top:5px;letter-spacing:.5px}.autharea{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav{display:flex;gap:8px;overflow:auto;margin:15px auto 0;padding-bottom:2px}nav button{background:#243e57;color:#d9e9f7;border:0;border-radius:24px;padding:9px 14px;white-space:nowrap;font-weight:700;cursor:pointer}nav button.active{background:var(--lime);color:#172333}
+main{max-width:980px;margin:19px auto;padding:0 14px 45px;display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #10263b08}
+.hero{background:linear-gradient(125deg,#0e4266,#1687d9);color:white;padding:22px;border-radius:17px;margin-bottom:14px}.eyebrow{font-size:10px;font-weight:900;color:#1687d9;letter-spacing:1.2px;text-transform:uppercase}.hero .eyebrow{color:var(--lime)}h2{font-size:22px;margin:7px 0 8px;letter-spacing:-.5px}.hero p{color:#e1f0fb;line-height:1.45;margin:0;max-width:540px}
+input,textarea{font:inherit;width:100%;border:1px solid #dce4ec;border-radius:11px;padding:11px;background:#fbfdff;color:var(--ink)}textarea{min-height:82px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;margin-top:9px}.row>*{flex:1;min-width:0}
+button.primary{border:0;border-radius:11px;padding:10px 15px;background:var(--blue);color:white;font-weight:800;cursor:pointer}
+button.secondary{border:1px solid #dce4ec;border-radius:10px;background:white;padding:9px 12px;color:var(--ink);font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#eaf5fc;color:#1269a7;font-weight:900}.name{font-weight:850;font-size:13px}.time{font-size:11px;color:var(--muted);margin-top:2px}
+.post p{line-height:1.55;margin:8px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-block;background:#eef7fd;color:#17699e;border-radius:7px;padding:4px 7px;font-size:10px;font-weight:850;margin:2px}
+.actions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.actions button{border:0;background:none;color:#526477;font-weight:750;cursor:pointer;padding:4px 7px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f4f9fd;border-radius:12px;padding:12px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.view{display:none}.view.show{display:block}.muted{color:var(--muted);font-size:13px;line-height:1.5}.notice{border-radius:11px;background:#f0f7fc;padding:11px;color:#36566e;font-size:12px;line-height:1.5;margin:10px 0}
+.event{padding:10px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.event b{display:block;margin:3px 0;font-size:13px}
+#status{font-size:12px;color:#d8e9f6;max-width:250px;text-align:right}.hidden{display:none!important}
+footer{text-align:center;color:#8491a0;font-size:11px;padding:18px}
+@media(max-width:720px){main{display:block;margin-top:13px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar .card{margin-bottom:0}.top{align-items:flex-start}.autharea{max-width:53%}#status{display:none}}
+@media(max-width:430px){.sidebar{grid-template-columns:1fr}.row{flex-wrap:wrap}.row button{flex:0 0 100%}.autharea button{font-size:11px;padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><div class="ball">●</div><div><h1>FANS DEL PÁDEL</h1><div class="sub">LA COMUNIDAD DONDE SE VIVE EL PÁDEL</div></div></div>
+<div class="autharea"><span id="status">Conectando...</span><button class="secondary" id="loginBtn">Ingresar</button><button class="primary" id="signupBtn">Crear cuenta</button><button class="secondary hidden" id="logoutBtn">Salir</button></div></div>
+<nav id="nav"><button class="active" data-view="inicio">Inicio</button><button data-view="noticias">Noticias</button><button data-view="torneos">Torneos</button><button data-view="rankings">Rankings</button><button data-view="comunidad">Comunidad</button></nav>
+</div></header>
+<main><section>
+<div id="inicio" class="view show">
+<div class="hero"><div class="eyebrow">UN LUGAR PARA LOS QUE AMAN ESTE DEPORTE</div><h2>El pádel también se vive fuera de la pista.</h2><p>Opiniones, debates, actualidad, torneos y gente que comparte la misma pasión. Sumate a la conversación.</p></div>
+<div class="card"><div class="eyebrow">Publicá en la comunidad</div><h2 style="font-size:18px">¿Qué querés compartir?</h2><textarea id="postText" maxlength="2000" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea><div class="row"><input id="postTag" maxlength="32" placeholder="Tema: Premier, Argentina, debate..."><button class="primary" id="publishBtn">Publicar</button></div><div class="muted" id="publishHint" style="margin-top:8px">Para publicar necesitás ingresar con tu cuenta.</div></div>
+<div id="feed"><div class="card muted">Cargando publicaciones...</div></div>
+</div>
+<div id="noticias" class="view"><div class="card"><div class="eyebrow">Actualidad</div><h2>Noticias del pádel</h2><p class="muted">Un espacio para novedades del circuito profesional, movimientos de parejas, entrevistas, clubes y pádel argentino. La administración publicará información verificada.</p><span class="tag">Premier Padel</span><span class="tag">A1 Padel</span><span class="tag">Pádel argentino</span></div></div>
+<div id="torneos" class="view"><div class="card"><div class="eyebrow">Agenda deportiva</div><h2>Torneos</h2><div class="event"><b>Circuito profesional</b><span class="muted">Fechas, sedes, cuadros y resultados oficiales.</span></div><div class="event"><b>Torneos en Argentina</b><span class="muted">Competencias nacionales y provinciales.</span></div><div class="event"><b>Torneos de Córdoba</b><span class="muted">Clubes, categorías, inscripciones y resultados.</span></div></div></div>
+<div id="rankings" class="view"><div class="card"><div class="eyebrow">Los que compiten</div><h2>Rankings</h2><div class="event"><b>Ranking masculino</b><span class="muted">Posiciones y evolución del circuito profesional.</span></div><div class="event"><b>Ranking femenino</b><span class="muted">Posiciones y evolución del circuito profesional.</span></div><div class="event"><b>Jóvenes promesas</b><span class="muted">Una vidriera para conocer a los talentos que vienen creciendo.</span></div><div class="notice">Los rankings se cargarán con datos oficiales y fecha de actualización visible.</div></div></div>
+<div id="comunidad" class="view"><div class="card"><div class="eyebrow">Somos fans</div><h2>Una comunidad abierta</h2><p class="muted">Creá tu cuenta, elegí un nombre visible y participá. Respetamos a jugadores, clubes y demás aficionados: debate sí, agresiones no.</p><button class="primary" id="communitySignup">Quiero sumarme</button></div><div class="card"><h3>Reglas de convivencia</h3><p class="muted">Respeto entre hinchas, información chequeada, cero discriminación y cuidado de los datos personales. Las publicaciones que incumplan las reglas podrán ser moderadas.</p></div></div>
+</section>
+<aside class="sidebar"><div class="card"><div class="eyebrow">La comunidad</div><h3>Fans del Pádel</h3><div class="statgrid"><div class="stat"><b id="postCount">—</b><span>Publicaciones</span></div><div class="stat"><b>∞</b><span>Pasión</span></div></div><p class="muted">Un punto de encuentro para quienes siguen, juegan y sienten el pádel.</p></div>
+<div class="card"><div class="eyebrow">Conversaciones</div><h3>Entrá en tema</h3><div class="event"><b>🔥 Premier Padel</b><span class="muted">El circuito profesional</span></div><div class="event"><b>🇦🇷 Pádel argentino</b><span class="muted">Jugadores, clubes y torneos</span></div><div class="event"><b>🌱 Jóvenes promesas</b><span class="muted">El futuro del deporte</span></div><div class="event"><b>🎾 Debate fan</b><span class="muted">Opiniones y pasión</span></div></div></aside></main>
+<footer>FANS DEL PÁDEL · Comunidad de aficionados</footer>
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#071625aa;z-index:10;display:grid;place-items:center;padding:18px">
+<div class="card" style="width:min(100%,390px);margin:0"><div class="eyebrow">Tu cuenta</div><h2 id="authTitle" style="font-size:20px">Ingresar</h2><input id="authName" class="hidden" placeholder="Nombre visible" maxlength="40" style="margin-bottom:8px"><input id="authEmail" type="email" placeholder="Correo electrónico" autocomplete="email" style="margin-bottom:8px"><input id="authPassword" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="current-password"><div class="row"><button class="primary" id="authSubmit">Continuar</button><button class="secondary" id="authCancel">Cancelar</button></div><div class="muted" id="authError" style="margin-top:9px"></div></div></div>
+<script type="module" src="./app.js"></script>
+</body></html>
