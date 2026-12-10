@@ -56,6 +56,16 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 [data-theme="light"] footer a{color:#8a650d}
 @media(max-width:780px){.auth-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.auth-actions .btn{padding:8px 9px}}
 
+
+/* Opción anónima: visible junto a cada campo de respuesta */
+.anonymous-choice{display:flex;align-items:center;gap:10px;width:100%;padding:11px 13px;margin:9px 0 5px;border:2px solid #e9bd45;border-radius:12px;background:linear-gradient(110deg,#3a2c0d,#211b12);color:#ffe28a;font-weight:850;cursor:pointer}
+.anonymous-choice input{width:21px;height:21px;flex:0 0 21px;margin:0;accent-color:#e9bd45}
+.anonymous-choice .anon-copy{display:flex;flex-direction:column;gap:2px}
+.anonymous-choice strong{font-size:13px;letter-spacing:.35px}
+.anonymous-choice small{font-size:11px;font-weight:600;color:#f4d77c}
+[data-theme="light"] .anonymous-choice{background:#fff5d8;border-color:#bd8a16;color:#684b08}
+[data-theme="light"] .anonymous-choice small{color:#795b16}
+
 </style>
 </head>
 <body>
@@ -71,7 +81,7 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <main><section>
  <div id="inicio" class="view show">
   <div class="card hero"><div class="eyebrow">Un lugar para los que aman este deporte</div><h2>El pádel también se vive fuera de la pista.</h2><p>Opiniones, debates, actualidad, torneos y gente que comparte la misma pasión. Sumate a la conversación.</p></div>
-  <div class="card"><div class="eyebrow">Publicá en la comunidad</div><h2>¿Qué querés compartir?</h2><textarea id="postText" maxlength="1500" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea><div class="row"><input id="postTag" maxlength="35" placeholder="Tema: Premier, Argentina, debate..."><button class="btn gold" id="publishBtn">Publicar</button></div><p id="publishHint" class="muted small">Para publicar necesitás ingresar con tu cuenta.</p></div>
+  <div class="card"><div class="eyebrow">Publicá en la comunidad</div><h2>¿Qué querés compartir?</h2><textarea id="postText" maxlength="1500" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea><label class="anonymous-choice" for="postAnonymous"><input type="checkbox" id="postAnonymous"><span class="anon-copy"><strong>🔒 QUIERO PUBLICAR ANÓNIMAMENTE</strong><small>Tu nombre no aparecerá en la publicación.</small></span></label><p class="muted small">La cuenta se conserva internamente únicamente para moderación.</p><div class="row"><input id="postTag" maxlength="35" placeholder="Tema: Premier, Argentina, debate..."><button class="btn gold" id="publishBtn">Publicar</button></div><p id="publishHint" class="muted small">Para publicar necesitás ingresar con tu cuenta.</p></div>
   <div id="feed"></div>
  </div>
  <div id="noticias" class="view"><div class="card"><div class="eyebrow">Actualidad</div><h2>Noticias del pádel</h2><p class="muted">Novedades, movimientos de parejas, entrevistas y noticias de clubes. El contenido editorial se publica desde Administración.</p><div id="newsList"></div></div></div>
@@ -80,11 +90,11 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
  <div id="participar" class="view">
   <div class="card hero"><div class="eyebrow">La tribuna digital</div><h2>Tu opinión también juega.</h2><p>Votá, anticipá resultados, debatí y sumate a desafíos de la comunidad.</p></div>
   <div class="card"><div class="eyebrow">Tu voto cuenta</div><h2>Encuestas</h2><div id="pollList"><p class="muted">Cargando encuestas...</p></div></div>
-  <div class="card"><div class="eyebrow">Poné a prueba tu intuición</div><h2>Pronósticos</h2><div id="predictionList"><p class="muted">Cargando pronósticos...</p></div></div>
+  <div class="card"><div class="eyebrow">Poné a prueba tu intuición</div><h2>Pronósticos</h2><div id="predictionList"><p class="muted">Cargando pronósticos...</p></div><h3>🏆 Ranking de aciertos</h3><div id="predictionLeaderboard"><p class="muted small">Calculando...</p></div></div>
   <div class="card"><div class="eyebrow">La palabra es tuya</div><h2>Debates abiertos</h2><div id="debateList"><p class="muted">Cargando debates...</p></div></div>
-  <div class="card"><div class="eyebrow">Jugá con la comunidad</div><h2>Desafíos fan</h2><div id="challengeList"><p class="muted">Cargando desafíos...</p></div></div>
+  <div class="card"><div class="eyebrow">Jugá con la comunidad</div><h2>Desafíos fan</h2><p class="muted small">Cada desafío se publica con su semana de vigencia.</p><div id="challengeList"><p class="muted">Cargando desafíos...</p></div></div>
  </div>
- <div id="comunidad" class="view"><div class="card"><div class="eyebrow">Somos fans</div><h2>Tu perfil</h2><p class="muted">Completá tu presentación para que la comunidad sepa desde dónde seguís el pádel.</p><input id="profileName" placeholder="Nombre o apodo"><input id="profileCity" placeholder="Ciudad / país"><input id="profileFavorite" placeholder="Jugador/a favorito/a"><button class="btn gold" id="saveProfile">Guardar perfil</button><div id="profileMsg" class="muted small"></div></div><div class="card"><h3>Reglas de convivencia</h3><p class="muted">Respeto entre hinchas, debate sin agresiones, información chequeada y cero discriminación. Cuidemos el deporte que nos reúne.</p></div></div>
+ <div id="comunidad" class="view"><div class="card"><div class="eyebrow">Somos fans</div><h2>Tu perfil</h2><p class="muted">Completá tu presentación para que la comunidad sepa desde dónde seguís el pádel.</p><input id="profileName" placeholder="Nombre o apodo"><input id="profileCity" placeholder="Ciudad / país"><input id="profileFavorite" placeholder="Jugador/a favorito/a"><button class="btn gold" id="saveProfile">Guardar perfil</button><div id="profileMsg" class="muted small"></div></div><div class="card"><h3>⭐ Fans más activos</h3><p class="muted small">Participación reciente en publicaciones, comentarios, debates y desafíos.</p><div id="activeFans"><p class="muted small">Calculando actividad...</p></div></div><div class="card"><h3>Reglas de convivencia</h3><p class="muted">Respeto entre hinchas, debate sin agresiones, información chequeada y cero discriminación. Cuidemos el deporte que nos reúne.</p></div></div>
  <div id="admin" class="view"><div class="card admin-box"><div class="eyebrow">Panel privado</div><h2>Administración</h2><p class="muted">Desde acá podés publicar noticias, cargar torneos y actualizar rankings. Solo la cuenta administradora autorizada puede guardar estos contenidos.</p><div class="notice" id="adminStatus">Verificando permisos...</div></div>
   <div class="card"><h3>Publicar noticia</h3><input id="newsTitle" placeholder="Título"><textarea id="newsBody" placeholder="Texto de la noticia"></textarea><input id="newsSource" placeholder="Fuente o enlace (opcional)"><button class="btn gold" id="addNews">Publicar noticia</button></div>
   <div class="card"><h3>Agregar torneo</h3><input id="tourTitle" placeholder="Nombre del torneo"><div class="row"><input id="tourDate" type="date"><input id="tourPlace" placeholder="Sede / ciudad"></div><input id="tourCategory" placeholder="Categoría / circuito"><button class="btn gold" id="addTournament">Guardar torneo</button></div>

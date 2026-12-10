@@ -1,22 +1,14 @@
-FANS DEL PADEL - PAQUETE ACTUALIZADO
+FANS DEL PADEL - OPCION ANONIMA DESTACADA
 
-Contenido:
-- index.html: interfaz adaptable a celulares, selector de tema claro/oscuro y atribución a @padelcordobaoficial.
-- app.js: conserva autenticación, comunidad, publicaciones, comentarios, Me gusta, noticias, torneos, rankings, encuestas, pronósticos, debates y desafíos.
-- logo-fans-del-padel.webp: logo de Fans del Pádel existente.
-- logo-padel-cordoba-oficial.jpeg: logo de Pádel Córdoba Oficial suministrado por el usuario, sin redibujar.
-- firestore.rules: reglas actuales compatibles con las colecciones polls, predictions, debates y challenges.
+La opcion anonima aparece destacada junto a cada espacio donde se puede responder:
+- Publicaciones de Comunidad
+- Comentarios
+- Respuestas en debates
+- Participaciones en desafios
 
-PUBLICACIÓN
-1. En GitHub, abrir el repositorio y cargar los archivos de esta carpeta en la raíz, reemplazando los archivos homónimos.
-2. No borrar firebase-config.js ni firebase.json.
-3. No es necesario cambiar las reglas de Firestore si ya están publicadas las reglas actuales que permiten polls, predictions, debates y challenges.
-4. Esperar la publicación de GitHub Pages y recargar el sitio.
+Se muestra como una franja dorada con candado, casilla visible y texto explicativo.
+La identidad de cuenta se conserva internamente para moderacion; no se muestra publicamente.
+La opcion es voluntaria y debe marcarse antes de enviar cada aporte.
 
-VALIDACIÓN REALIZADA
-- app.js pasó la comprobación de sintaxis con Node.js.
-- Se verificó que el HTML conserva los contenedores y controles de las cuatro funciones participativas.
-- No se realizaron pruebas end-to-end contra Firebase desde este entorno. Después de publicar, probar ingreso, publicación, voto, comentario y participación con una cuenta normal y la cuenta administradora.
-
-NOTA
-El tema seleccionado se guarda localmente en el navegador del dispositivo.
+Prueba tecnica: node --check app.js.
+No se pudo realizar una prueba conectada al proyecto Firebase real.
