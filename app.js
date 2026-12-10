@@ -81,3 +81,22 @@ $("addPrediction").onclick=async()=>{try{const options=cleanOptions($("predictio
 $("addDebate").onclick=async()=>{try{await publishFeature("debates",{title:$("debateQuestion").value.trim()});$("debateQuestion").value="";alert("Debate abierto.")}catch(e){alert(humanError(e))}};
 $("addChallenge").onclick=async()=>{try{await publishFeature("challenges",{title:$("challengeTitle").value.trim(),description:$("challengeDescription").value.trim()});$("challengeTitle").value=$("challengeDescription").value="";alert("Desafío publicado.")}catch(e){alert(humanError(e))}};
 refreshParticipation();
+
+
+// Selector de apariencia: conserva la elección en este dispositivo.
+const themeButton = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  const light = theme === "light";
+  document.documentElement.dataset.theme = light ? "light" : "dark";
+  if (themeButton) themeButton.textContent = light ? "🌙 Oscuro" : "☀️ Claro";
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", light ? "#f8fafc" : "#090d16");
+}
+let savedTheme = "dark";
+try { savedTheme = localStorage.getItem("fans-padel-theme") || "dark"; } catch {}
+applyTheme(savedTheme);
+themeButton?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+  try { localStorage.setItem("fans-padel-theme", next); } catch {}
+});

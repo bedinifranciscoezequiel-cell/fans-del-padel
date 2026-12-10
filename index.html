@@ -26,13 +26,43 @@ input,textarea,select{width:100%;border:1px solid #3a4961;border-radius:11px;bac
 footer{text-align:center;color:#7f8ca0;padding:20px;font-size:12px}
 @media(max-width:780px){main{display:block}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar .card{margin-bottom:0}.top{align-items:flex-start}.brand img{width:52px;height:52px}.brand p{font-size:10px}.auth-actions{flex-direction:column;align-items:stretch}.auth-actions .btn{padding:8px 10px}}
 @media(max-width:480px){.sidebar{display:block}.row{display:block}.hero{padding:21px}}
+
+/* Identidad de Pádel Córdoba Oficial y selector de tema */
+#themeToggle{white-space:nowrap;min-width:104px}
+[data-theme="light"]{--bg:#f3f5f8;--panel:#fff;--panel2:#edf1f6;--text:#172235;--muted:#596579;--line:#d8dee8}
+[data-theme="light"] body{background:linear-gradient(180deg,#f8fafc,#edf1f6);color:var(--text)}
+[data-theme="light"] header{background:#fff;border-bottom-color:#d8dee8}
+[data-theme="light"] .brand p{color:#596579}
+[data-theme="light"] nav button{background:#e7edf5;color:#26364d}
+[data-theme="light"] nav button.active{background:var(--gold);color:#17130a}
+[data-theme="light"] .card{background:#fff;border-color:#d8dee8;box-shadow:0 5px 20px #24344a12}
+[data-theme="light"] .hero{background:linear-gradient(120deg,#e6f0fb,#dceaf8 65%,#c8e0f3);border-color:#c5d8eb}
+[data-theme="light"] .hero p{color:#33445a}
+[data-theme="light"] input,[data-theme="light"] textarea,[data-theme="light"] select{background:#fff;color:#172235;border-color:#cbd4e1}
+[data-theme="light"] .actions button{color:#33445a}
+[data-theme="light"] .comment,[data-theme="light"] .stat,[data-theme="light"] .choice{background:#f0f3f8}
+[data-theme="light"] .tag{background:#fff3ce;color:#71520b}
+[data-theme="light"] .notice{background:#eaf2fb;color:#263d58}
+[data-theme="light"] .admin-box{background:#fff9e9;border-color:#d8bd70}
+[data-theme="light"] .resultbar{background:#dce3ed}
+[data-theme="light"] .btn{background:#edf1f6;color:#26364d;border-color:#cbd4e1}
+[data-theme="light"] .btn.gold{background:linear-gradient(135deg,#f6d56b,#c58c18);color:#15110a;border:0}
+.ig-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.ig-brand img{width:66px;height:66px;object-fit:contain;border-radius:12px;background:#fff;padding:3px}
+.ig-brand span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.ig-brand small{color:var(--muted)}
+.ig-arrow{margin-left:auto;font-size:22px;color:var(--gold)}
+footer a{color:var(--gold);font-weight:800;text-decoration:none}
+[data-theme="light"] footer a{color:#8a650d}
+@media(max-width:780px){.auth-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.auth-actions .btn{padding:8px 9px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
  <div class="top">
   <div class="brand"><img src="logo-fans-del-padel.webp" alt="Fan del Pádel"><div><h1>FANS DEL PÁDEL</h1><p>LA COMUNIDAD DONDE SE VIVE EL PÁDEL</p></div></div>
-  <div class="auth-actions"><button class="btn" id="loginBtn">Ingresar</button><button class="btn gold" id="registerBtn">Crear cuenta</button><button class="btn hidden" id="logoutBtn">Salir</button></div>
+  <div class="auth-actions"><button class="btn" id="themeToggle" type="button" aria-label="Cambiar tema">☀️ Claro</button><button class="btn" id="loginBtn">Ingresar</button><button class="btn gold" id="registerBtn">Crear cuenta</button><button class="btn hidden" id="logoutBtn">Salir</button></div>
  </div>
  <nav id="nav">
   <button class="active" data-view="inicio">Inicio</button><button data-view="noticias">Noticias</button><button data-view="torneos">Torneos</button><button data-view="rankings">Rankings</button><button data-view="participar">Participar</button><button data-view="comunidad">Comunidad</button><button class="hidden" id="adminNav" data-view="admin">Administración</button>
@@ -68,9 +98,10 @@ footer{text-align:center;color:#7f8ca0;padding:20px;font-size:12px}
 </section>
 <aside class="sidebar">
  <div class="card"><div class="eyebrow">La comunidad</div><h3>Fans del Pádel</h3><div class="statgrid"><div class="stat"><b id="postCount">0</b><span>Publicaciones</span></div><div class="stat"><b id="memberCount">—</b><span>Pasión</span></div></div><p class="muted small">Un punto de encuentro para quienes siguen, juegan y sienten el pádel.</p></div>
+ <div class="card ig-card"><div class="eyebrow">Esta página pertenece a</div><a class="ig-brand" href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer"><img src="logo-padel-cordoba-oficial.jpeg" alt="Logo Pádel Córdoba Oficial"><span><b>@padelcordobaoficial</b><small>Instagram · Pádel Córdoba Oficial</small></span><span class="ig-arrow">↗</span></a><p class="muted small">Una comunidad creada y acompañada por Pádel Córdoba Oficial.</p></div>
  <div class="card"><div class="eyebrow">Espacios destacados</div><h3>Entrá en conversación</h3><div class="item">🔥 <b>Premier Padel</b><small>El circuito profesional</small></div><div class="item">🇦🇷 <b>Pádel argentino</b><small>Jugadores, clubes y torneos</small></div><div class="item">🌱 <b>Jóvenes promesas</b><small>El futuro del deporte</small></div><div class="item">🎾 <b>Debate fan</b><small>Opiniones y pasión</small></div></div>
 </aside></main>
-<footer>FANS DEL PÁDEL · Comunidad independiente de aficionados</footer>
+<footer>FANS DEL PÁDEL · Una comunidad de <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></footer>
 
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px">
  <div class="card" style="width:min(440px,100%);background:#121d2d">
