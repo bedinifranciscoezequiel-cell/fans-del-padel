@@ -1,114 +1,43 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, doc, setDoc, getDoc, getDocs, query, orderBy, onSnapshot, serverTimestamp, where, deleteDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const postsRef = collection(db, "posts");
-let currentUser = null, authMode = "login", stopFeed = null;
-
-const $ = id => document.getElementById(id);
-const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const niceDate = ts => { try { return ts?.toDate ? ts.toDate().toLocaleString("es-AR",{dateStyle:"short",timeStyle:"short"}) : "recién"; } catch { return "recién"; } };
-
-function showAuth(mode) {
-  authMode = mode;
-  $("authTitle").textContent = mode === "signup" ? "Crear cuenta" : "Ingresar";
-  $("authSubmit").textContent = mode === "signup" ? "Crear mi cuenta" : "Ingresar";
-  $("authName").classList.toggle("hidden", mode !== "signup");
-  $("authPassword").autocomplete = mode === "signup" ? "new-password" : "current-password";
-  $("authError").textContent = "";
-  $("authModal").classList.remove("hidden");
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let user=null,isAdmin=false,authMode="login",stopPosts=null,postsCache=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=ts=>{try{return ts?.toDate?ts.toDate().toLocaleString("es-AR"):"Ahora"}catch{return "Ahora"}};
+function showView(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("show"));$(id)?.classList.add("show");document.querySelectorAll("nav button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));}
+document.querySelectorAll("nav button[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function openAuth(mode){authMode=mode;$("authTitle").textContent=mode==="signup"?"Crear cuenta":"Ingresar";$("authSubmit").textContent=mode==="signup"?"Crear cuenta":"Ingresar";$("nameWrap").classList.toggle("hidden",mode!=="signup");$("authError").textContent="";$("authModal").classList.remove("hidden");}
+$("loginBtn").onclick=()=>openAuth("login");$("registerBtn").onclick=()=>openAuth("signup");$("closeAuth").onclick=()=>$("authModal").classList.add("hidden");
+$("authSubmit").onclick=async()=>{const email=$("authEmail").value.trim().toLowerCase(),pass=$("authPassword").value,name=$("authName").value.trim();$("authError").textContent="";try{if(authMode==="signup"){if(!name)throw Error("Escribí tu nombre o apodo.");const cred=await createUserWithEmailAndPassword(auth,email,pass);await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,"profiles",cred.user.uid),{name,city:"",favorite:"",email,createdAt:serverTimestamp()});}else await signInWithEmailAndPassword(auth,email,pass);$("authModal").classList.add("hidden");}catch(e){$("authError").textContent=humanError(e)}};
+$("logoutBtn").onclick=()=>signOut(auth);
+function humanError(e){const m=e?.code||e?.message||"";return m.includes("email-already")?"Ese correo ya tiene una cuenta.":m.includes("invalid-credential")||m.includes("wrong-password")?"Correo o contraseña incorrectos.":m.includes("weak-password")?"La contraseña debe tener al menos 6 caracteres.":m.includes("permission-denied")?"Firebase rechazó la operación por permisos. Revisá las reglas de Firestore.":m}
+onAuthStateChanged(auth,async u=>{user=u;$("loginBtn").classList.toggle("hidden",!!u);$("registerBtn").classList.toggle("hidden",!!u);$("logoutBtn").classList.toggle("hidden",!u);$("publishBtn").disabled=!u;$("publishHint").textContent=u?`Conectado como ${u.displayName||u.email}. Tu publicación será visible para la comunidad.`:"Para publicar necesitás ingresar con tu cuenta.";isAdmin=!!u&&u.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&!ADMIN_EMAIL.startsWith("PONER_");$("adminNav").classList.toggle("hidden",!isAdmin);$("adminStatus").textContent=isAdmin?"Cuenta administradora habilitada.":"Panel reservado para la cuenta administradora.";if(u){const p=await getDoc(doc(db,"profiles",u.uid));if(p.exists()){const d=p.data();$("profileName").value=d.name||u.displayName||"";$("profileCity").value=d.city||"";$("profileFavorite").value=d.favorite||"";}}});
+$("publishBtn").onclick=async()=>{if(!user)return openAuth("login");const text=$("postText").value.trim(),tag=$("postTag").value.trim();if(!text)return alert("Escribí algo antes de publicar.");$("publishBtn").disabled=true;try{await addDoc(collection(db,"posts"),{uid:user.uid,name:user.displayName||user.email.split("@")[0],text,tag:tag||"Pádel",createdAt:serverTimestamp()});$("postText").value="";$("postTag").value="";}catch(e){alert(humanError(e))}finally{$("publishBtn").disabled=!user}};
+$("saveProfile").onclick=async()=>{if(!user)return openAuth("login");try{await setDoc(doc(db,"profiles",user.uid),{name:$("profileName").value.trim(),city:$("profileCity").value.trim(),favorite:$("profileFavorite").value.trim(),email:user.email,updatedAt:serverTimestamp()},{merge:true});$("profileMsg").textContent="Perfil guardado.";}catch(e){$("profileMsg").textContent=humanError(e)}};
+function renderPosts(docs){postsCache=docs.map(x=>({id:x.id,...x.data()}));$("postCount").textContent=docs.length;$("memberCount").textContent="∞";$("feed").innerHTML=postsCache.map(p=>`<article class="card"><div class="posthead"><div class="avatar">${esc((p.name||"F").slice(0,1).toUpperCase())}</div><div><div class="postname">${esc(p.name||"Fan del Pádel")}</div><div class="meta">${fmt(p.createdAt)}</div></div></div><div class="posttext">${esc(p.text)}</div><span class="tag">${esc(p.tag||"Pádel")}</span><div class="actions"><button data-like="${p.id}">♥ Me gusta <span id="likes-${p.id}">…</span></button><button data-comment="${p.id}">💬 Comentar</button>${isAdmin?`<button data-delete="${p.id}">🗑 Eliminar</button>`:""}</div><div id="comments-${p.id}"></div><div class="row" style="margin-top:8px"><input id="commentText-${p.id}" placeholder="Escribí un comentario..." maxlength="500"><button class="btn" data-sendcomment="${p.id}" style="flex:0 0 auto">Enviar</button></div></article>`).join("")||`<div class="card muted">Todavía no hay publicaciones. ¡Inaugurá la comunidad!</div>`;
+for(const p of postsCache){loadLikeCount(p.id);loadComments(p.id);}
+document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));
+document.querySelectorAll("[data-sendcomment]").forEach(b=>b.onclick=()=>sendComment(b.dataset.sendcomment));
+document.querySelectorAll("[data-comment]").forEach(b=>b.onclick=()=>{$(`commentText-${b.dataset.comment}`).focus()});
+document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
 }
-function closeAuth(){ $("authModal").classList.add("hidden"); }
-$("loginBtn").onclick = () => showAuth("login");
-$("signupBtn").onclick = () => showAuth("signup");
-$("communitySignup").onclick = () => showAuth("signup");
-$("authCancel").onclick = closeAuth;
-$("logoutBtn").onclick = () => signOut(auth);
-$("authSubmit").onclick = async () => {
-  const email = $("authEmail").value.trim(), password = $("authPassword").value;
-  $("authError").textContent = "";
-  try {
-    if (authMode === "signup") {
-      const name = $("authName").value.trim();
-      if (!name) throw new Error("Ingresá el nombre que verá la comunidad.");
-      const cred = await createUserWithEmailAndPassword(auth,email,password);
-      await updateProfile(cred.user,{displayName:name});
-    } else {
-      await signInWithEmailAndPassword(auth,email,password);
-    }
-    closeAuth();
-  } catch (e) {
-    const messages = {
-      "auth/email-already-in-use":"Ese correo ya tiene una cuenta.",
-      "auth/invalid-email":"El correo no parece válido.",
-      "auth/weak-password":"La contraseña debe tener al menos 6 caracteres.",
-      "auth/invalid-credential":"Correo o contraseña incorrectos.",
-      "auth/network-request-failed":"No se pudo conectar. Revisá tu conexión."
-    };
-    $("authError").textContent = messages[e.code] || e.message || "No se pudo completar la operación.";
-  }
-};
-
-onAuthStateChanged(auth, user => {
-  currentUser = user;
-  $("status").textContent = user ? `Hola, ${user.displayName || user.email}` : "Entrá para publicar";
-  $("loginBtn").classList.toggle("hidden",!!user);
-  $("signupBtn").classList.toggle("hidden",!!user);
-  $("logoutBtn").classList.toggle("hidden",!user);
-  $("publishBtn").disabled = !user;
-  $("publishHint").textContent = user ? "Tu publicación será visible para toda la comunidad." : "Para publicar necesitás ingresar con tu cuenta.";
-});
-
-$("publishBtn").onclick = async () => {
-  if (!currentUser) return showAuth("login");
-  const text = $("postText").value.trim();
-  const tag = $("postTag").value.trim();
-  if (!text) return alert("Escribí algo antes de publicar.");
-  $("publishBtn").disabled = true;
-  try {
-    await addDoc(postsRef, {
-      uid: currentUser.uid,
-      email: currentUser.email || "",
-      text,
-      timestamp: serverTimestamp()
-    });
-    $("postText").value = "";
-    $("postTag").value = "";
-    if (tag) $("publishHint").textContent = `Publicado. Tema sugerido: ${tag} (la etiqueta se incorporará en la siguiente actualización).`;
-    else $("publishHint").textContent = "¡Tu publicación ya está en la comunidad!";
-  } catch (e) {
-    alert("No se pudo publicar: " + (e.message || "error de conexión"));
-  } finally { $("publishBtn").disabled = !currentUser; }
-};
-
-function renderPosts(docs) {
-  $("postCount").textContent = docs.length;
-  if (!docs.length) {
-    $("feed").innerHTML = `<div class="card muted">Todavía no hay publicaciones. ¡Animate a abrir la conversación!</div>`;
-    return;
-  }
-  $("feed").innerHTML = docs.map(doc => {
-    const p = doc.data();
-    const display = p.email ? p.email.split("@")[0] : "Fan del Pádel";
-    return `<article class="card post"><div class="posthead"><div class="avatar">${escapeHtml(display.slice(0,1).toUpperCase())}</div><div><div class="name">${escapeHtml(display)}</div><div class="time">${escapeHtml(niceDate(p.timestamp))}</div></div></div><p>${escapeHtml(p.text)}</p><span class="tag">PÁDEL</span></article>`;
-  }).join("");
-}
-function startFeed() {
-  if (stopFeed) stopFeed();
-  const q = query(postsRef,orderBy("timestamp","desc"),limit(60));
-  stopFeed = onSnapshot(q, snap => renderPosts(snap.docs), err => {
-    $("feed").innerHTML = `<div class="card muted">No se pudo cargar el muro. Revisá que las reglas de Firestore estén publicadas y que exista la colección <b>posts</b>.<br>${escapeHtml(err.message)}</div>`;
-  });
-}
-startFeed();
-
-document.querySelectorAll("nav button").forEach(btn => btn.onclick = () => {
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("show"));
-  $(btn.dataset.view).classList.add("show");
-});
+function startFeed(){if(stopPosts)stopPosts();stopPosts=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc")),snap=>renderPosts(snap.docs),e=>{$("feed").innerHTML=`<div class="card">No se pudo cargar el muro: ${esc(humanError(e))}</div>`})}
+async function loadLikeCount(id){try{const s=await getDocs(collection(db,"posts",id,"likes"));$(`likes-${id}`).textContent=s.size;}catch{$(`likes-${id}`).textContent="0"}}
+async function toggleLike(id){if(!user)return openAuth("login");const ref=doc(db,"posts",id,"likes",user.uid);try{await runTransaction(db,async tx=>{const s=await tx.get(ref);if(s.exists())tx.delete(ref);else tx.set(ref,{uid:user.uid,createdAt:serverTimestamp()})});loadLikeCount(id)}catch(e){alert(humanError(e))}}
+async function loadComments(id){try{const s=await getDocs(query(collection(db,"posts",id,"comments"),orderBy("createdAt","asc")));$(`comments-${id}`).innerHTML=s.docs.map(d=>{const c=d.data();return `<div class="comment"><b>${esc(c.name||"Fan")}</b> <span class="meta">${fmt(c.createdAt)}</span><div>${esc(c.text)}</div></div>`}).join("")}catch{}}
+async function sendComment(id){if(!user)return openAuth("login");const el=$(`commentText-${id}`),text=el.value.trim();if(!text)return;try{await addDoc(collection(db,"posts",id,"comments"),{uid:user.uid,name:user.displayName||user.email.split("@")[0],text,createdAt:serverTimestamp()});el.value="";loadComments(id)}catch(e){alert(humanError(e))}}
+async function deletePost(id){if(!isAdmin||!confirm("¿Eliminar esta publicación?"))return;try{await deleteDoc(doc(db,"posts",id))}catch(e){alert(humanError(e))}}
+async function loadCollection(name,container,renderer){try{const s=await getDocs(query(collection(db,name),orderBy("createdAt","desc")));$(container).innerHTML=s.docs.map(d=>renderer(d.id,d.data())).join("")||`<p class="muted">Todavía no hay contenido publicado.</p>`}catch(e){$(container).innerHTML=`<p class="muted">${esc(humanError(e))}</p>`}}
+const renderNews=(id,n)=>`<div class="item"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small>${esc(n.source||"")}</small>${isAdmin?` <button class="btn" data-delnews="${id}">Eliminar</button>`:""}</div>`;
+const renderTournament=(id,t)=>`<div class="item"><b>${esc(t.title)}</b><p>${esc(t.date||"Fecha a confirmar")} · ${esc(t.place||"Sede a confirmar")}</p><small>${esc(t.category||"")}</small></div>`;
+const renderRanking=(id,r)=>`<div class="item"><b>${esc(r.title)}</b><pre style="white-space:pre-wrap;font:inherit;line-height:1.5">${esc(r.data)}</pre><small>${fmt(r.createdAt)}</small></div>`;
+async function refreshEditorial(){await loadCollection("news","newsList",renderNews);await loadCollection("tournaments","tournamentList",renderTournament);await loadCollection("rankings","rankingList",renderRanking)}
+async function adminAdd(col,data){if(!isAdmin)throw Error("La cuenta no tiene permisos de administración.");await addDoc(collection(db,col),{...data,createdAt:serverTimestamp(),createdBy:user.uid});refreshEditorial()}
+$("addNews").onclick=async()=>{try{await adminAdd("news",{title:$("newsTitle").value.trim(),body:$("newsBody").value.trim(),source:$("newsSource").value.trim()});$("newsTitle").value=$("newsBody").value=$("newsSource").value="";alert("Noticia publicada.")}catch(e){alert(humanError(e))}};
+$("addTournament").onclick=async()=>{try{await adminAdd("tournaments",{title:$("tourTitle").value.trim(),date:$("tourDate").value,place:$("tourPlace").value.trim(),category:$("tourCategory").value.trim()});$("tourTitle").value=$("tourDate").value=$("tourPlace").value=$("tourCategory").value="";alert("Torneo guardado.")}catch(e){alert(humanError(e))}};
+$("addRanking").onclick=async()=>{try{await adminAdd("rankings",{title:$("rankTitle").value.trim(),data:$("rankData").value.trim()});$("rankTitle").value=$("rankData").value="";alert("Ranking publicado.")}catch(e){alert(humanError(e))}};
+refreshEditorial();startFeed();
