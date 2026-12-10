@@ -1,14 +1,11 @@
-FANS DEL PADEL - OPCION ANONIMA DESTACADA
+CORRECCION DEL ANONIMATO - FANS DEL PADEL
 
-La opcion anonima aparece destacada junto a cada espacio donde se puede responder:
-- Publicaciones de Comunidad
-- Comentarios
-- Respuestas en debates
-- Participaciones en desafios
+Esta version fuerza al navegador a descargar app.js actualizado mediante un parametro de version en index.html (cache busting).
 
-Se muestra como una franja dorada con candado, casilla visible y texto explicativo.
-La identidad de cuenta se conserva internamente para moderacion; no se muestra publicamente.
-La opcion es voluntaria y debe marcarse antes de enviar cada aporte.
+La logica ya incluida guarda anonymous:true y name:null al publicar anonimamente, y muestra Fan anonimo en el muro. Tambien aplica a comentarios, respuestas de debates y participaciones en desafios.
 
-Prueba tecnica: node --check app.js.
-No se pudo realizar una prueba conectada al proyecto Firebase real.
+Para aplicar: reemplazar index.html y app.js en la raiz del repositorio. No modificar firebase-config.js ni firestore.rules. Luego abrir el sitio y recargarlo.
+
+Verificacion tecnica: node --check app.js. No se ha probado contra Firebase real.
+
+IMPORTANTE: La publicacion de prueba que ya muestra el nombre no cambia sola. Una vez corregido, eliminarla desde Administracion y volver a probar con una nueva publicacion anonima.
