@@ -199,6 +199,21 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
  .composer-fields{padding:0 16px 16px}
 }
 
+
+/* Navegación adaptable: todas las secciones visibles en móvil y tablet */
+@media(max-width:780px){
+ #mobileNav.mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 6px;}
+ #mobileNav.mobile-nav button{min-height:43px;padding:5px 2px;}
+ #mobileNav.mobile-nav button small{font-size:clamp(9px,2.6vw,11px);white-space:nowrap;}
+ body{padding-bottom:calc(154px + env(safe-area-inset-bottom));}
+ main{padding-bottom:calc(160px + env(safe-area-inset-bottom));}
+}
+@media(max-width:360px){
+ #mobileNav.mobile-nav{left:6px;right:6px;gap:2px;padding:6px 4px;}
+ #mobileNav.mobile-nav button small{font-size:9px;letter-spacing:-.2px;}
+}
+@media(min-width:781px){#mobileNav{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -262,12 +277,14 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
  <div class="card ig-card"><div class="eyebrow">Esta página pertenece a</div><a class="ig-brand" href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer"><img src="logo-padel-cordoba-oficial.jpeg" alt="Logo Pádel Córdoba Oficial"><span><b>@padelcordobaoficial</b><small>Instagram · Pádel Córdoba Oficial</small></span><span class="ig-arrow">↗</span></a><p class="muted small">Una comunidad creada y acompañada por Pádel Córdoba Oficial.</p></div>
  <div class="card"><div class="eyebrow">Espacios destacados</div><h3>Entrá en conversación</h3><div class="item">🔥 <b>Premier Padel</b><small>El circuito profesional</small></div><div class="item">🇦🇷 <b>Pádel argentino</b><small>Jugadores, clubes y torneos</small></div><div class="item">🌱 <b>Jóvenes promesas</b><small>El futuro del deporte</small></div><div class="item">🎾 <b>Debate fan</b><small>Opiniones y pasión</small></div></div>
 </aside></main>
-<nav id="mobileNav" class="mobile-nav" aria-label="Navegación principal móvil">
+<nav id="mobileNav" class="mobile-nav" aria-label="Navegación principal">
  <button data-view="inicio" class="active"><span>⌂</span><small>Inicio</small></button>
  <button data-view="noticias"><span>▤</span><small>Noticias</small></button>
  <button data-view="torneos"><span>🏆</span><small>Torneos</small></button>
  <button data-view="rankings"><span>↗</span><small>Rankings</small></button>
+ <button data-view="participar"><span>💬</span><small>Participar</small></button>
  <button data-view="comunidad"><span>♙</span><small>Comunidad</small></button>
+ <button data-view="admin" id="mobileAdminNav" class="hidden"><span>⚙</span><small>Admin</small></button>
 </nav>
 <footer>FANS DEL PÁDEL · Una comunidad de <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></footer>
 
@@ -280,7 +297,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261211-v3"></script>
+<script type="module" src="app.js?v=20261211-v4"></script>
 <script>
   // Activa la instalación como aplicación en navegadores compatibles.
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
