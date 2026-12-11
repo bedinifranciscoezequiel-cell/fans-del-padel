@@ -149,6 +149,25 @@ textarea{min-height:82px}
 }
 @media(max-width:390px){.brand h1{font-size:16px}.brand p{font-size:8px}.brand img{width:43px;height:43px}.auth-actions .btn{font-size:11px;padding:6px 7px}.hero h2{font-size:24px}}
 
+
+/* CORRECCIONES DE LEGIBILIDAD Y NAVEGACION MOVIL */
+/* En tema claro, el título del hero debe tener contraste suficiente. */
+.hero h2{color:#172235}
+.hero p{color:#33445a}
+[data-theme="dark"] .hero h2{color:#ffffff}
+[data-theme="dark"] .hero p{color:#e0e9f2}
+/* Mantener visible el encabezado con el logo; menú horizontal desplazable debajo. */
+@media(max-width:780px){
+  header{position:sticky;top:0;z-index:100}
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;visibility:visible;opacity:1;min-width:0}
+  .brand img{display:block;visibility:visible;opacity:1;flex:0 0 48px}
+  header nav{position:relative;left:auto;right:auto;bottom:auto;width:100%;z-index:101;
+    display:flex;overflow-x:auto;white-space:nowrap;margin:0;padding:7px 0 10px;
+    background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
+  header nav button{flex:0 0 auto}
+  body{padding-bottom:18px}
+}
 </style>
 </head>
 <body>
