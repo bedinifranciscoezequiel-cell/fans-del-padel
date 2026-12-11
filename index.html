@@ -150,24 +150,29 @@ textarea{min-height:82px}
 @media(max-width:390px){.brand h1{font-size:16px}.brand p{font-size:8px}.brand img{width:43px;height:43px}.auth-actions .btn{font-size:11px;padding:6px 7px}.hero h2{font-size:24px}}
 
 
-/* CORRECCIONES DE LEGIBILIDAD Y NAVEGACION MOVIL */
-/* En tema claro, el título del hero debe tener contraste suficiente. */
-.hero h2{color:#172235}
-.hero p{color:#33445a}
-[data-theme="dark"] .hero h2{color:#ffffff}
-[data-theme="dark"] .hero p{color:#e0e9f2}
-/* Mantener visible el encabezado con el logo; menú horizontal desplazable debajo. */
+/* FANS DEL PADEL 2.0 — experiencia móvil y jerarquía editorial */
+:root{--teal:#167c80;--coral:#e76f51;--gold:#e8b83f}
+html{scroll-behavior:smooth}body{padding-bottom:0}
+header{z-index:40}.top{min-height:86px}.brand{flex:1}.brand img{width:66px;height:66px;flex:0 0 66px}.brand h1{font-size:clamp(20px,2.6vw,29px)}
+nav#nav{padding-top:4px;gap:10px}nav#nav button{padding:11px 18px;border-radius:14px}
+main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fadeIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{min-height:210px;display:flex;flex-direction:column;justify-content:center;padding:30px 32px}.hero h2{max-width:720px;font-size:clamp(28px,4vw,42px)}.hero p{max-width:720px;font-size:17px}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}.shortcut{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:16px;border:1px solid #d8e0ea;border-radius:17px;background:#fff;color:#172235;cursor:pointer;box-shadow:0 5px 18px #24344a0a;min-width:0}.shortcut:hover{border-color:var(--teal);transform:translateY(-2px)}.shortcut-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#e4f2f1;color:#12686c;font-size:21px;font-weight:900;margin-bottom:4px}.shortcut b{font-size:14px}.shortcut small{color:#68768a;font-size:12px;line-height:1.35}
+#inicio> .card:not(.hero){position:relative}#inicio> .card:not(.hero) h2{font-size:23px}.card{scroll-margin-top:130px}.view>.card>h2{font-size:26px}.item{padding:15px 4px}.feature-block{padding:15px 0}
+.sidebar .card{position:relative;overflow:hidden}.sidebar .card:first-child{border-top:3px solid var(--gold)}.sidebar .ig-card{border-top:3px solid var(--teal)}
+.mobile-nav{display:none}
 @media(max-width:780px){
-  header{position:sticky;top:0;z-index:100}
-  .top{display:flex;align-items:center;justify-content:space-between}
-  .brand{display:flex;visibility:visible;opacity:1;min-width:0}
-  .brand img{display:block;visibility:visible;opacity:1;flex:0 0 48px}
-  header nav{position:relative;left:auto;right:auto;bottom:auto;width:100%;z-index:101;
-    display:flex;overflow-x:auto;white-space:nowrap;margin:0;padding:7px 0 10px;
-    background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none}
-  header nav button{flex:0 0 auto}
-  body{padding-bottom:18px}
+ body{padding-bottom:86px}.top{padding:10px 0;align-items:center;gap:8px}.brand{gap:9px}.brand img{width:54px;height:54px;flex-basis:54px}.brand h1{font-size:19px;line-height:1.1}.brand p{font-size:9px;letter-spacing:1px;line-height:1.25}.auth-actions{gap:5px}.auth-actions .btn{font-size:12px;padding:7px 9px;border-radius:11px}
+ nav#nav{display:none}header .wrap{padding-bottom:8px}.top{min-height:76px}main{margin:16px auto 24px;padding:0 14px 30px;display:block}.sidebar{display:block}.sidebar .card{margin-bottom:13px}
+ .hero{min-height:0;padding:23px 21px;border-radius:19px;margin-bottom:14px}.hero h2{font-size:27px;line-height:1.13;margin:10px 0}.hero p{font-size:15px;line-height:1.5}.eyebrow{font-size:10px;letter-spacing:1.5px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:14px}.shortcut{padding:13px;border-radius:15px}.shortcut-icon{width:32px;height:32px;font-size:18px}.shortcut b{font-size:13px}.shortcut small{font-size:11px}
+ .card{padding:17px;border-radius:18px;margin-bottom:13px}.card h2{font-size:21px}.view>.card>h2{font-size:23px}textarea{min-height:76px}.row{display:flex;gap:8px}.row>*{min-width:0}.anonymous-choice{padding:10px 11px}.posthead .avatar{flex:0 0 42px}
+ .mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;padding:8px 5px;background:rgba(17,24,39,.96);border:1px solid #344258;border-radius:19px;box-shadow:0 10px 35px #0004;backdrop-filter:blur(16px)}.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:transparent;color:#d9e1ec;padding:5px 1px;min-width:0}.mobile-nav button span{font-size:20px;line-height:1.15}.mobile-nav button small{font-size:10px;font-weight:750}.mobile-nav button.active{background:var(--gold);color:#17130a}.mobile-nav button:active{transform:scale(.97)}
+ footer{padding:15px 10px 20px;font-size:11px}
 }
+@media(max-width:380px){.brand p{max-width:185px}.auth-actions .btn{font-size:11px;padding:6px 7px}.hero h2{font-size:24px}.mobile-nav button small{font-size:9px}}
+[data-theme="dark"] .shortcut{background:#172235;border-color:#304057;color:#f4f6fa}[data-theme="dark"] .shortcut small{color:#aeb9c9}[data-theme="dark"] .shortcut-icon{background:#203b43;color:#8dd2ca}
+
 </style>
 </head>
 <body>
@@ -183,6 +188,12 @@ textarea{min-height:82px}
 <main><section>
  <div id="inicio" class="view show">
   <div class="card hero"><div class="eyebrow">Un lugar para los que aman este deporte</div><h2>El pádel también se vive fuera de la pista.</h2><p>Opiniones, debates, actualidad, torneos y gente que comparte la misma pasión. Sumate a la conversación.</p></div>
+  <div class="home-shortcuts" aria-label="Accesos rápidos">
+   <button class="shortcut" data-go="noticias"><span class="shortcut-icon">▤</span><b>Últimas noticias</b><small>Lo que pasa en el circuito</small></button>
+   <button class="shortcut" data-go="torneos"><span class="shortcut-icon">🏆</span><b>Agenda de torneos</b><small>Fechas y competencias</small></button>
+   <button class="shortcut" data-go="rankings"><span class="shortcut-icon">↗</span><b>Rankings</b><small>Las posiciones</small></button>
+   <button class="shortcut" data-go="participar"><span class="shortcut-icon">💬</span><b>Participá</b><small>Votá y debatí</small></button>
+  </div>
   <div class="card"><div class="eyebrow">Publicá en la comunidad</div><h2>¿Qué querés compartir?</h2><textarea id="postText" maxlength="1500" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea><label class="anonymous-choice" for="postAnonymous"><input type="checkbox" id="postAnonymous"><span class="anon-copy"><strong>🔒 QUIERO PUBLICAR ANÓNIMAMENTE</strong><small>Tu nombre no aparecerá en la publicación.</small></span></label><p class="muted small">La cuenta se conserva internamente únicamente para moderación.</p><div class="row"><input id="postTag" maxlength="35" placeholder="Tema: Premier, Argentina, debate..."><button class="btn gold" id="publishBtn">Publicar</button></div><p id="publishHint" class="muted small">Podés participar sin registrarte: la página te identifica como Fan anónimo.</p></div>
   <div id="feed"></div>
  </div>
@@ -213,6 +224,13 @@ textarea{min-height:82px}
  <div class="card ig-card"><div class="eyebrow">Esta página pertenece a</div><a class="ig-brand" href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer"><img src="logo-padel-cordoba-oficial.jpeg" alt="Logo Pádel Córdoba Oficial"><span><b>@padelcordobaoficial</b><small>Instagram · Pádel Córdoba Oficial</small></span><span class="ig-arrow">↗</span></a><p class="muted small">Una comunidad creada y acompañada por Pádel Córdoba Oficial.</p></div>
  <div class="card"><div class="eyebrow">Espacios destacados</div><h3>Entrá en conversación</h3><div class="item">🔥 <b>Premier Padel</b><small>El circuito profesional</small></div><div class="item">🇦🇷 <b>Pádel argentino</b><small>Jugadores, clubes y torneos</small></div><div class="item">🌱 <b>Jóvenes promesas</b><small>El futuro del deporte</small></div><div class="item">🎾 <b>Debate fan</b><small>Opiniones y pasión</small></div></div>
 </aside></main>
+<nav id="mobileNav" class="mobile-nav" aria-label="Navegación principal móvil">
+ <button data-view="inicio" class="active"><span>⌂</span><small>Inicio</small></button>
+ <button data-view="noticias"><span>▤</span><small>Noticias</small></button>
+ <button data-view="torneos"><span>🏆</span><small>Torneos</small></button>
+ <button data-view="rankings"><span>↗</span><small>Rankings</small></button>
+ <button data-view="comunidad"><span>♙</span><small>Comunidad</small></button>
+</nav>
 <footer>FANS DEL PÁDEL · Una comunidad de <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></footer>
 
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px">
@@ -224,7 +242,7 @@ textarea{min-height:82px}
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261211-redisenio-1"></script>
+<script type="module" src="app.js?v=20261211-v2"></script>
 <script>
   // Activa la instalación como aplicación en navegadores compatibles.
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
