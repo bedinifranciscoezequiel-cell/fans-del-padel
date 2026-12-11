@@ -43,6 +43,8 @@ footer{text-align:center;color:#7f8ca0;padding:20px;font-size:12px}
 [data-theme="light"] nav button.active{background:var(--gold);color:#17130a}
 [data-theme="light"] .card{background:#fff;border-color:#d8dee8;box-shadow:0 5px 20px #24344a12}
 [data-theme="light"] .hero{background:linear-gradient(120deg,#e6f0fb,#dceaf8 65%,#c8e0f3);border-color:#c5d8eb}
+[data-theme="light"] .hero h2{color:#172235}
+[data-theme="light"] .hero .eyebrow{color:#8a650d}
 [data-theme="light"] .hero p{color:#33445a}
 [data-theme="light"] input,[data-theme="light"] textarea,[data-theme="light"] select{background:#fff;color:#172235;border-color:#cbd4e1}
 [data-theme="light"] .actions button{color:#33445a}
@@ -173,6 +175,30 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
 @media(max-width:380px){.brand p{max-width:185px}.auth-actions .btn{font-size:11px;padding:6px 7px}.hero h2{font-size:24px}.mobile-nav button small{font-size:9px}}
 [data-theme="dark"] .shortcut{background:#172235;border-color:#304057;color:#f4f6fa}[data-theme="dark"] .shortcut small{color:#aeb9c9}[data-theme="dark"] .shortcut-icon{background:#203b43;color:#8dd2ca}
 
+
+/* Ajustes finales de legibilidad y uso móvil */
+[data-theme="light"] .hero h2{color:#172235}
+[data-theme="light"] .hero .eyebrow{color:#8a650d}
+[data-theme="light"] .hero p{color:#33445a}
+[data-theme="light"] .eyebrow{color:#8a650d}
+.composer{padding:0;overflow:hidden}
+.composer-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;cursor:pointer}
+.composer-summary::-webkit-details-marker{display:none}
+.composer-summary>span:first-child{display:flex;flex-direction:column;gap:5px}
+.composer-summary strong{font-size:21px;color:var(--text)}
+.composer-summary small{font-size:13px;color:var(--muted);line-height:1.4}
+.composer-plus{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#17130a;font-size:27px;font-weight:500;transition:transform .2s}
+.composer[open] .composer-plus{transform:rotate(45deg)}
+.composer-fields{padding:0 18px 18px}
+@media(max-width:780px){
+ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+ .mobile-nav{bottom:calc(12px + env(safe-area-inset-bottom))}
+ .composer-summary{padding:16px}
+ .composer-summary strong{font-size:19px}
+ .composer-fields{padding:0 16px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -194,7 +220,19 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
    <button class="shortcut" data-go="rankings"><span class="shortcut-icon">↗</span><b>Rankings</b><small>Las posiciones</small></button>
    <button class="shortcut" data-go="participar"><span class="shortcut-icon">💬</span><b>Participá</b><small>Votá y debatí</small></button>
   </div>
-  <div class="card"><div class="eyebrow">Publicá en la comunidad</div><h2>¿Qué querés compartir?</h2><textarea id="postText" maxlength="1500" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea><label class="anonymous-choice" for="postAnonymous"><input type="checkbox" id="postAnonymous"><span class="anon-copy"><strong>🔒 QUIERO PUBLICAR ANÓNIMAMENTE</strong><small>Tu nombre no aparecerá en la publicación.</small></span></label><p class="muted small">La cuenta se conserva internamente únicamente para moderación.</p><div class="row"><input id="postTag" maxlength="35" placeholder="Tema: Premier, Argentina, debate..."><button class="btn gold" id="publishBtn">Publicar</button></div><p id="publishHint" class="muted small">Podés participar sin registrarte: la página te identifica como Fan anónimo.</p></div>
+  <details class="card composer" id="communityComposer">
+   <summary class="composer-summary">
+    <span><span class="eyebrow">Publicá en la comunidad</span><strong>¿Qué querés compartir?</strong><small>Escribí una opinión, compartí un resultado o abrí un debate.</small></span>
+    <span class="composer-plus" aria-hidden="true">＋</span>
+   </summary>
+   <div class="composer-fields">
+    <textarea id="postText" maxlength="1500" placeholder="Contanos qué pensás del circuito, compartí un resultado o abrí un debate..."></textarea>
+    <label class="anonymous-choice" for="postAnonymous"><input type="checkbox" id="postAnonymous"><span class="anon-copy"><strong>🔒 QUIERO PUBLICAR ANÓNIMAMENTE</strong><small>Tu nombre no aparecerá en la publicación.</small></span></label>
+    <p class="muted small">La cuenta se conserva internamente únicamente para moderación.</p>
+    <div class="row"><input id="postTag" maxlength="35" placeholder="Tema: Premier, Argentina, debate..."><button class="btn gold" id="publishBtn">Publicar</button></div>
+    <p id="publishHint" class="muted small">Podés participar sin registrarte: la página te identifica como Fan anónimo.</p>
+   </div>
+  </details>
   <div id="feed"></div>
  </div>
  <div id="noticias" class="view"><div class="card"><div class="eyebrow">Actualidad</div><h2>Noticias del pádel</h2><p class="muted">Novedades, movimientos de parejas, entrevistas y noticias de clubes. El contenido editorial se publica desde Administración.</p><div id="newsList"></div></div></div>
@@ -242,7 +280,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261211-v2"></script>
+<script type="module" src="app.js?v=20261211-v3"></script>
 <script>
   // Activa la instalación como aplicación en navegadores compatibles.
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
