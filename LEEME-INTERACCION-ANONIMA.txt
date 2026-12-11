@@ -1,0 +1,11 @@
+PARTICIPACIÓN ANÓNIMA Y CON CUENTA
+
+La opción Anónimo ya está habilitada en Firebase Authentication.
+La aplicación utiliza signInAnonymously() cuando una persona entra sin una cuenta.
+Los datos públicos muestran “Fan anónimo” cuando se elige anonimato.
+
+En una cuenta registrada, cada comentario o participación que tenga selector permite elegir entre mostrar el nombre de la cuenta o aparecer como Fan anónimo.
+
+Al crear una cuenta desde una sesión anónima, Firebase enlaza las credenciales a esa misma sesión para conservar su UID y sus participaciones.
+
+La administración conserva la publicación de noticias, torneos, rankings, encuestas, pronósticos, debates y desafíos.

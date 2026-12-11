@@ -1,11 +1,44 @@
-CORRECCION DEL ANONIMATO - FANS DEL PADEL
+FANS DEL PÁDEL — ACTUALIZACIÓN PROFESIONAL DE PARTICIPACIÓN
 
-Esta version fuerza al navegador a descargar app.js actualizado mediante un parametro de version en index.html (cache busting).
+ESTADO
+- Acceso anónimo habilitado en Firebase Authentication (confirmado en la consola).
+- La web inicia una sesión anónima automáticamente cuando no existe una sesión previa.
+- Los visitantes pueden participar sin mostrar su identidad pública.
+- Los usuarios registrados pueden participar con su nombre o elegir anonimato en cada aporte.
+- La creación de contenido editorial y la moderación administrativa siguen restringidas a la cuenta administradora.
 
-La logica ya incluida guarda anonymous:true y name:null al publicar anonimamente, y muestra Fan anonimo en el muro. Tambien aplica a comentarios, respuestas de debates y participaciones en desafios.
+FUNCIONES INCLUIDAS
+- Comunidad: publicaciones, Me gusta y comentarios.
+- Noticias, torneos y rankings: Me gusta y comentarios.
+- Encuestas y pronósticos: un voto por UID.
+- Debates: respuestas.
+- Desafíos: participaciones.
+- Registro desde una sesión anónima: enlaza la cuenta y conserva el UID de esa sesión.
+- PWA: instalación en iPhone y caché con versión renovada.
 
-Para aplicar: reemplazar index.html y app.js en la raiz del repositorio. No modificar firebase-config.js ni firestore.rules. Luego abrir el sitio y recargarlo.
+PUBLICACIÓN EN GITHUB (desde el iPhone)
+1. Descargá y descomprimí este ZIP.
+2. En el repositorio fans-del-padel, reemplazá en la raíz los archivos del ZIP conservando los nombres.
+3. Subí también los archivos nuevos de iconos y manifest si GitHub los solicita.
+4. Confirmá el commit en la rama main.
+5. Esperá la actualización de GitHub Pages y abrí la web publicada.
 
-Verificacion tecnica: node --check app.js. No se ha probado contra Firebase real.
+PUBLICACIÓN DE REGLAS FIRESTORE (PASO SEPARADO Y OBLIGATORIO)
+1. Firebase Console → Firestore Database → Rules.
+2. Reemplazá el contenido por el archivo firestore.rules incluido.
+3. Tocá Publicar.
 
-IMPORTANTE: La publicacion de prueba que ya muestra el nombre no cambia sola. Una vez corregido, eliminarla desde Administracion y volver a probar con una nueva publicacion anonima.
+IMPORTANTE SOBRE EL ACCESO ANÓNIMO
+- Firebase crea una identidad técnica privada para cada sesión anónima. El público ve “Fan anónimo”.
+- Un voto por UID evita repetirlo dentro de esa sesión.
+- Si una persona borra los datos del navegador o usa otro dispositivo, puede recibir otro UID. No es una verificación de identidad humana.
+- Las cuentas anónimas no se borran automáticamente desde esta configuración.
+
+ADMINISTRACIÓN
+El correo administrador configurado es bedinifranciscoezequiel@gmail.com. El acceso editorial depende también de las reglas publicadas en Firestore.
+
+PRUEBAS REALIZADAS EN ESTE PAQUETE
+- Sintaxis JavaScript verificada con node --check.
+- Referencias estáticas a elementos HTML verificadas.
+- Estructura ZIP e integridad de archivos verificadas.
+- No se ejecutaron pruebas de escritura contra tu base Firebase real desde este entorno. Después de publicar, conviene probar un comentario, un Me gusta y un voto desde la web.

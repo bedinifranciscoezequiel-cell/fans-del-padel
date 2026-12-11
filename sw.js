@@ -1,9 +1,9 @@
-const CACHE_NAME = 'fans-del-padel-shell-v1';
+const CACHE_NAME = 'fans-del-padel-shell-v4';
 const APP_SHELL = [
   './',
   './index.html',
   './app.js',
-  './app.js?v=20261210-anon-fix-2',
+  './app.js?v=20261210-fotos-comunidad-1',
   './firebase-config.js',
   './manifest.webmanifest',
   './logo-fans-del-padel.webp',
