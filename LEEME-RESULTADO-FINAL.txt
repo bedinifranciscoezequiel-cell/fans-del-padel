@@ -1,0 +1,30 @@
+FANS DEL PADEL — PAQUETE DE INTERACCIONES Y FOTOGRAFIAS
+
+CONTENIDO
+- Mantiene la web, el logo Fans del Pádel y el logo Pádel Córdoba Oficial.
+- Participación con sesión anónima de Firebase o con cuenta.
+- Me gusta y comentarios en Comunidad, Noticias, Torneos y Rankings.
+- Encuestas, pronósticos, debates y desafíos con las interacciones que ya tenía el proyecto.
+- Adjuntar imágenes a publicaciones de Comunidad y a comentarios de Comunidad, Noticias, Torneos y Rankings.
+- Imágenes admitidas: JPG, PNG y WEBP; máximo 5 MB por imagen.
+- La publicación editorial continúa reservada al administrador.
+
+ANTES DE SUBIR
+1. Este paquete se preparó tomando como base el ZIP de interacciones y las reglas completas que compartiste.
+2. Reemplazá los archivos del repositorio con los de este ZIP (en la raíz, no dentro de una carpeta adicional). Conservá el archivo firebase-config.js incluido.
+3. En Firebase Console > Firestore Database > Rules, pegá el contenido de firestore.rules y publicá.
+4. En Firebase Console > Storage > Rules, pegá el contenido de storage.rules y publicá.
+5. En Firebase Authentication, el proveedor Anónimo debe permanecer habilitado.
+6. Subí los archivos del ZIP a la raíz del repositorio GitHub y confirmá los cambios.
+
+IMPORTANTE SOBRE FOTOS Y COSTOS
+La carga de fotografías usa Cloud Storage for Firebase. Según la documentación oficial vigente, Cloud Storage for Firebase requiere que el proyecto esté en el plan Blaze (pago por uso) para mantener/provisionar el bucket. Puede existir uso sin costo dentro de las cuotas aplicables, pero Blaze exige vincular una cuenta de facturación y el exceso de cuota puede generar cargos. NO actives Blaze ni agregues un medio de pago si no aceptás esa condición. Si tu prioridad es mantener el proyecto estrictamente sin facturación, no habilites la carga de fotos por ahora.
+
+SEGURIDAD
+- Las reglas de Storage permiten lectura pública de imágenes y escritura solo dentro de la carpeta propia del UID autenticado.
+- Solo imágenes JPG/PNG/WEBP de menos de 5 MB.
+- Firestore mantiene lectura pública del contenido y limita la edición editorial al administrador.
+- Las sesiones anónimas tienen UID de Firebase; no equivalen a identidad humana verificada.
+
+VERIFICACION
+Se comprobó localmente la sintaxis JavaScript con Node y se inspeccionó el contenido del paquete. No se publicó en tu Firebase ni se probó contra tu base real; la validación final requiere publicar las dos reglas y probar desde la web.

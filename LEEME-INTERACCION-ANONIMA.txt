@@ -1,11 +1,29 @@
-PARTICIPACIÓN ANÓNIMA Y CON CUENTA
+FANS DEL PÁDEL — ACTUALIZACIÓN DE PARTICIPACIÓN ANÓNIMA
 
-La opción Anónimo ya está habilitada en Firebase Authentication.
-La aplicación utiliza signInAnonymously() cuando una persona entra sin una cuenta.
-Los datos públicos muestran “Fan anónimo” cuando se elige anonimato.
+QUÉ CAMBIA
+- Al abrir la web, Firebase crea una sesión anónima automática. No se pide correo ni contraseña para participar.
+- Visitantes anónimos pueden publicar, dar Me gusta, comentar, votar, responder debates y participar en desafíos.
+- Noticias, torneos y rankings ahora incluyen Me gusta y comentarios.
+- Cada sesión anónima tiene un identificador propio para impedir votos duplicados desde esa misma sesión/dispositivo.
+- Se puede crear una cuenta desde la sesión anónima; el registro enlaza la cuenta y conserva el identificador de esa sesión.
+- La publicación y edición de noticias, torneos, rankings, encuestas, pronósticos, debates y desafíos sigue reservada a Administración.
 
-En una cuenta registrada, cada comentario o participación que tenga selector permite elegir entre mostrar el nombre de la cuenta o aparecer como Fan anónimo.
+PASO OBLIGATORIO EN FIREBASE (ANTES DE PROBAR)
+1. Abrí https://console.firebase.google.com/
+2. Elegí el proyecto fan-del-padel.
+3. Authentication → Sign-in method (o Proveedores).
+4. Activá Anonymous / Anónimo y guardá.
+   Sin activar este proveedor, Firebase rechazará el acceso anónimo aunque el código esté actualizado.
 
-Al crear una cuenta desde una sesión anónima, Firebase enlaza las credenciales a esa misma sesión para conservar su UID y sus participaciones.
+PUBLICACIÓN
+1. En GitHub, abrí el repositorio fans-del-padel y cargá/reemplazá los archivos de este ZIP en la raíz.
+2. Reemplazá especialmente app.js, index.html, sw.js y firestore.rules. Conservá firebase-config.js y los logos incluidos.
+3. Confirmá el commit en la rama main.
+4. En Firebase Console → Firestore Database → Rules, pegá el contenido de firestore.rules y publicalo.
+5. Esperá a que GitHub Pages actualice el sitio. En iPhone, cerrá la pestaña y volvé a abrir la página; si conserva la versión anterior, recargá.
 
-La administración conserva la publicación de noticias, torneos, rankings, encuestas, pronósticos, debates y desafíos.
+SEGURIDAD Y LÍMITES
+- Las reglas permiten interacciones solo a usuarios autenticados por Firebase; la autenticación anónima cuenta como sesión autenticada.
+- Un voto por UID en encuestas/pronósticos. Una persona podría generar otra sesión en otro navegador/dispositivo; Firebase no puede garantizar identidad humana sin registro.
+- Las interacciones son públicas para lectura y la administración conserva el control editorial.
+- No se pudo probar contra tu proyecto Firebase real desde este entorno. La sintaxis JavaScript y la estructura del paquete sí fueron verificadas.
