@@ -1,0 +1,14 @@
+CORRECCIÓN DE PUBLICACIONES ANÓNIMAS
+
+Para aplicar la corrección en GitHub:
+1. Abrí el repositorio fans-del-padel.
+2. Entrá en Add file > Upload files.
+3. Descomprimí este ZIP y seleccioná TODOS los archivos que contiene.
+4. Confirmá que los archivos queden en la raíz del repositorio (no dentro de otra carpeta).
+5. En Commit changes, guardá los cambios en la rama main.
+6. Esperá a que GitHub Pages actualice el sitio y recargá la página.
+
+La corrección guarda las nuevas publicaciones anónimas con la marca anonymous=true y muestra “Fan anónimo” en el muro. El identificador de la cuenta se conserva internamente para moderación.
+
+IMPORTANTE:
+Las publicaciones de prueba anteriores que ya quedaron guardadas con tu nombre real no se transforman automáticamente. Eliminá esas publicaciones antiguas desde la cuenta administradora y hacé una nueva prueba después de que se publique la actualización.

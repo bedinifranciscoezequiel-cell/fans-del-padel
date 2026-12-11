@@ -1,0 +1,46 @@
+FANS DEL PÁDEL — ACTUALIZACIÓN PARA INSTALAR COMO APP GRATUITA
+
+Esta versión prepara la web existente para instalarse en la pantalla de inicio de iPhone y Android (PWA). No requiere App Store, Play Store ni suscripciones pagas.
+
+SE CONSERVA LA VERSIÓN MÁS RECIENTE DEL PROYECTO
+- Publicaciones anónimas.
+- Comentarios anónimos.
+- Respuestas anónimas en debates y desafíos.
+- Panel de administración, noticias, torneos, rankings, encuestas y pronósticos.
+- Selector claro/oscuro y atribución a @padelcordobaoficial.
+- Configuración de Firebase y reglas de Firestore sin cambios.
+
+ARCHIVOS PWA AGREGADOS
+- manifest.webmanifest: nombre, iconos y modo de apertura.
+- sw.js: registro y caché básica de archivos propios de la web.
+- pwa-icon-192.png y pwa-icon-512.png: iconos de instalación.
+- apple-touch-icon.png: icono para iPhone.
+
+CÓMO PUBLICAR
+1. Abrí el repositorio fans-del-padel en GitHub.
+2. En la raíz del repositorio, reemplazá los archivos por los de este ZIP y agregá los archivos nuevos.
+3. Confirmá los cambios en la rama main.
+4. Esperá que GitHub Pages termine de publicar.
+5. Abrí la dirección actual de Fans del Pádel en Safari.
+
+INSTALAR EN IPHONE
+1. Abrí la página con Safari (no desde el navegador interno de Instagram).
+2. Tocá Compartir (cuadrado con flecha hacia arriba).
+3. Elegí “Añadir a pantalla de inicio”.
+4. Confirmá “Añadir”. Aparecerá el ícono de Fans del Pádel.
+
+INSTALAR EN ANDROID
+Abrí la página con Chrome, tocá el menú ⋮ y elegí “Instalar aplicación” o “Añadir a pantalla principal”.
+
+IMPORTANTE
+- La aplicación instalada usa la misma web y Firebase; no crea otra cuenta ni otra base de datos.
+- Para iniciar sesión, publicar, comentar, votar y cargar contenido se necesita conexión a Internet. La caché guarda el esqueleto de la aplicación, no reemplaza la conexión con Firebase.
+- No se modifican reglas ni datos de Firestore.
+- No borres la aplicación web actual ni datos de Firebase.
+
+PRUEBAS REALIZADAS EN ESTE PAQUETE
+- Sintaxis de app.js y sw.js verificada con Node.
+- Manifiesto JSON válido.
+- Referencias a manifiesto, iconos y service worker comprobadas.
+- Presencia de controles anónimos y del logo de Pádel Córdoba Oficial comprobada.
+- No se pudo probar la instalación real en el iPhone ni ejecutar una prueba de extremo a extremo contra Firebase desde este entorno.
