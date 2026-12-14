@@ -1,0 +1,20 @@
+FANS DEL PADEL - PAQUETE COMPLETO
+
+Este ZIP contiene el proyecto completo para publicar en GitHub Pages.
+Incluye Google Analytics con el ID G-CEESBDBG70.
+
+COMO PUBLICAR DESDE IPHONE:
+1. Descargá y descomprimí este ZIP en Archivos.
+2. Abrí el repositorio de GitHub: fans-del-padel.
+3. Reemplazá el contenido de la raíz del repositorio por TODOS los archivos y carpetas de esta carpeta.
+4. No subas la carpeta contenedora como una carpeta adicional: los archivos del sitio deben quedar directamente en la raíz del repositorio.
+5. Confirmá los cambios (Commit changes).
+
+No hace falta modificar manualmente archivos individuales.
+No cambies las reglas de Firebase desde este paquete salvo que se indique expresamente.
+
+IMPORTANTE:
+- La integración de Analytics está agregada en index.html.
+- La medición comenzará cuando esta versión esté publicada y Google reciba eventos.
+- La recepción de datos debe verificarse en Analytics, en el informe Tiempo real.
+- La comprobación local de sintaxis no equivale a una prueba en el sitio publicado.

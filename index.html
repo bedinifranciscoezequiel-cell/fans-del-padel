@@ -10,6 +10,18 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>Fans del Pádel</title>
+<!-- Google Analytics 4: medición de audiencia de Fans del Pádel -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CEESBDBG70"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CEESBDBG70', { send_page_view: true });
+  // Eventos agregados de navegación e interacción. No se envían nombres, correos ni textos escritos por usuarios.
+  window.trackFansEvent = function(eventName, params) {
+    if (typeof gtag === 'function') gtag('event', eventName, params || {});
+  };
+</script>
 <link rel="icon" href="logo-fans-del-padel.webp">
 <style>
 :root{--bg:#090d16;--panel:#111a29;--panel2:#172338;--gold:#e9bd45;--gold2:#ffe28a;--text:#f5f6fa;--muted:#aab4c5;--line:#2a3850;--blue:#1c82d2}
@@ -305,7 +317,32 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261213-v6"></script>
+<script type="module" src="app.js?v=20261214-ga1"></script>
+<script>
+  // Medición de secciones y acciones comerciales sin recopilar datos personales.
+  document.addEventListener('click', function (event) {
+    const viewButton = event.target.closest('[data-view], [data-go]');
+    if (viewButton) {
+      const section = viewButton.dataset.view || viewButton.dataset.go || 'unknown';
+      window.trackFansEvent?.('section_view', { section_name: section });
+    }
+    const action = event.target.closest('[data-ig-share], [data-copy-link], [data-copy-share], [data-like], [data-edlike], [data-vote], [data-sendcomment], [data-edsend], [data-reply-debate], [data-enter-challenge], #publishBtn');
+    if (action) {
+      let actionName = 'engagement';
+      if (action.matches('[data-ig-share]')) actionName = 'instagram_share_start';
+      else if (action.matches('[data-copy-link], [data-copy-share]')) actionName = 'copy_content_link';
+      else if (action.matches('#publishBtn')) actionName = 'community_post_publish_click';
+      else if (action.matches('[data-vote]')) actionName = 'poll_or_prediction_vote';
+      else if (action.matches('[data-like], [data-edlike]')) actionName = 'like_click';
+      else if (action.matches('[data-sendcomment], [data-edsend], [data-reply-debate]')) actionName = 'comment_or_reply_click';
+      else if (action.matches('[data-enter-challenge]')) actionName = 'challenge_participation_click';
+      window.trackFansEvent?.(actionName, { content_type: action.matches('[data-ig-share]') ? 'instagram' : 'site_interaction' });
+    }
+  }, true);
+  document.addEventListener('submit', function () {
+    window.trackFansEvent?.('form_submit', { form_type: 'site_form' });
+  }, true);
+</script>
 <script>
   // Activa la instalación como aplicación en navegadores compatibles.
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

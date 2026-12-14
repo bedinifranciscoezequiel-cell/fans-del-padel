@@ -1,0 +1,25 @@
+FANS DEL PADEL - GOOGLE ANALYTICS 4
+
+Esta versión incorpora el ID de medición G-CEESBDBG70.
+
+Qué mide:
+- Visitas y usuarios según Google Analytics 4.
+- Navegación entre secciones de la aplicación.
+- Clics en acciones de interacción disponibles (me gusta, comentarios/respuestas, votos, desafíos y compartir en Instagram).
+- Parámetros de campaña UTM que lleguen en los enlaces.
+
+Privacidad:
+- El código añadido no envía nombres, correos electrónicos ni el texto de publicaciones/comentarios a Google Analytics.
+- Antes de promocionar ampliamente la página, agregá una nota de privacidad que informe el uso de Google Analytics y revisá las obligaciones legales aplicables.
+
+Instalación:
+1. Descomprimir este ZIP.
+2. En el repositorio GitHub, reemplazar index.html y sw.js por los de esta carpeta.
+3. Mantener los demás archivos sin cambios.
+4. Confirmar (Commit changes).
+5. Esperar unos minutos, abrir la web publicada y navegar por varias secciones.
+6. En Google Analytics, abrir Informes > En tiempo real. Los datos pueden tardar un poco en aparecer.
+
+No modificar Firebase ni sus reglas para instalar Analytics.
+
+Importante: la integración está preparada en el código, pero todavía no fue publicada ni verificada contra la propiedad en producción. No se deben presentar cifras como reales hasta comprobar la recepción de eventos en el informe En tiempo real.
