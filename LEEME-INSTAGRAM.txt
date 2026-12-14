@@ -1,0 +1,25 @@
+ACTUALIZACION: COMPARTIR EN INSTAGRAM - FANS DEL PADEL
+
+Esta actualización parte del ZIP más reciente que enviaste (Ahora .zip).
+Se conservaron las secciones, la administración, Firebase, las reglas y los recursos originales.
+
+NUEVA FUNCION
+En publicaciones de Comunidad, Noticias, Torneos, Rankings, Encuestas, Pronósticos, Debates y Desafíos aparecen dos opciones:
+- Historia de Instagram (placa vertical 1080 x 1920).
+- Publicación de Instagram (placa vertical 1080 x 1350).
+
+Al tocar una opción, el navegador genera una placa con el logo original de Fans del Pádel, el título y el texto. En dispositivos compatibles abre el menú nativo para compartir el archivo. Si el navegador no permite compartir archivos, descarga un PNG para subirlo manualmente a Instagram.
+
+LIMITACIONES IMPORTANTES
+- No publica automáticamente en Instagram: la confirmación final siempre se hace dentro de Instagram.
+- La placa incluye logo, título y texto; no incorpora las fotos adjuntas a la publicación original.
+- El menú para compartir archivos depende del navegador y del dispositivo. Si no está disponible, se descarga el PNG.
+
+VERIFICACIONES REALIZADAS
+- node --check app.js y node --check sw.js.
+- Revisión de que los ocho tipos de contenido conservan sus funciones de interacción y administración.
+- Revisión de que firebase-config.js, firestore.rules, storage.rules, logos, íconos, manifest y configuración Firebase se mantienen idénticos al ZIP recibido.
+- No se ha probado contra el Firebase en producción ni se ha publicado en GitHub. Esas pruebas requieren desplegarlo en el proyecto real.
+
+INSTALACION
+Reemplazar los archivos del repositorio por los incluidos en este ZIP, manteniendo la estructura en la raíz. No es necesario cambiar las reglas de Firestore ni Storage para agregar los botones de compartir.

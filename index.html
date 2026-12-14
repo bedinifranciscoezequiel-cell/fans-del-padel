@@ -214,6 +214,12 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
 }
 @media(min-width:781px){#mobileNav{display:none!important}}
 
+
+/* Acciones para compartir placas en Instagram */
+.ig-share-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.ig-share-actions .ig-share{flex:1 1 190px;min-height:42px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(232,184,63,.16),rgba(22,124,128,.12));color:var(--text);font-weight:700;font-size:13px;padding:10px 12px}
+.ig-share-actions .ig-share:disabled{opacity:.55}
+
 </style>
 </head>
 <body>
@@ -297,7 +303,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261211-v4"></script>
+<script type="module" src="app.js?v=20261213-v6"></script>
 <script>
   // Activa la instalación como aplicación en navegadores compatibles.
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
