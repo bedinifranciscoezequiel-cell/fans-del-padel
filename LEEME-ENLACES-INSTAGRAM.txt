@@ -1,0 +1,9 @@
+ACTUALIZACIÓN: ENLACES PARA COMPARTIR TODO FANS DEL PÁDEL
+
+Se agregan enlaces individuales para publicaciones de Comunidad, Noticias, Torneos, Rankings, Encuestas, Pronósticos, Debates y Desafíos. La URL compartida usa el identificador del contenido y, al abrirla, intenta mostrar la sección y desplazar hasta el elemento correspondiente.
+
+Las placas incluyen un QR que apunta al enlace directo y la URL también se incluye en el texto del menú de compartir. En historias, por limitaciones de Instagram, el sticker Enlace debe agregarse manualmente desde Instagram y pegar la dirección; la app web no puede insertar ese sticker por sí sola. En publicaciones del feed, los enlaces en el pie de foto no son clicables, por eso se incluye QR en la placa.
+
+IMPORTANTE: el QR se obtiene de un servicio externo (api.qrserver.com), por lo que se requiere conexión a Internet al generar la placa. Si no carga, el texto de la dirección permanece en la imagen. No se modifica Firebase ni sus reglas.
+
+No se probó contra la base Firebase en producción ni en dispositivos reales. La sintaxis se valida localmente.
