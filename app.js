@@ -34,7 +34,7 @@ async function publishInstagramCard(button){
   const file=new File([blob],"fans-del-padel-instagram.png",{type:"image/png"});
   const imageUrl=await uploadCommunityImage(file,"instagram");
   const idToken=await user.getIdToken();
-  const response=await fetch("/api/instagram/publish",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({image_url:imageUrl,caption:(title+"\\n\\n"+body+"\\n\\nLeé y participá en Fans del Pádel: "+url).slice(0,2200)})});
+  const response=await fetch("/api/instagram/publish",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},body:JSON.stringify({image_url:imageUrl,caption:(title+"\n\n"+body+"\n\nLeé y participá en Fans del Pádel: "+url).slice(0,2200)})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok||!data.ok)throw Error(data.error||"Instagram no confirmó la publicación.");
   alert("¡Publicado correctamente en @padelcordobaoficial!");
