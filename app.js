@@ -1,17 +1,16 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile, signInAnonymously, EmailAuthProvider, linkWithCredential } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, doc, setDoc, getDoc, getDocs, query, orderBy, onSnapshot, serverTimestamp, where, deleteDoc, runTransaction, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-import { firebaseConfig, ADMIN_EMAIL } from "./firebase-config.js";
+import { firebaseConfig, ADMIN_EMAIL, CLOUDINARY_CLOUD_NAME, CLOUDINARY_UPLOAD_PRESET } from "./firebase-config.js";
 
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app);
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
 const $=id=>document.getElementById(id);
 let user=null,isAdmin=false,authMode="login",stopPosts=null,postsCache=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const currentDisplayName=()=>user?.isAnonymous?"Fan anónimo":(user?.displayName||user?.email?.split("@")[0]||"Fan del Pádel");
 const publicName=d=>(d?.anonymous===true || d?.name===null || d?.name==="" || d?.name==="Fan anónimo")?"Fan anónimo":(d?.name||"Fan del Pádel");
 const fmt=ts=>{try{return ts?.toDate?ts.toDate().toLocaleString("es-AR"):"Ahora"}catch{return "Ahora"}};
-async function uploadCommunityImage(file,folder){if(!file)return null;if(!user)throw Error("Esperá a que se inicie la sesión.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Usá una imagen JPG, PNG o WEBP.");if(file.size>5*1024*1024)throw Error("La imagen no puede superar los 5 MB.");const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`community/${user.uid}/${folder}/${Date.now()}-${safe}`;const r=storageRef(storage,path);await uploadBytes(r,file,{contentType:file.type});return await getDownloadURL(r)}
+async function uploadCommunityImage(file,folder){if(!file)return null;if(!user)throw Error("Esperá a que se inicie la sesión.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Usá una imagen JPG, PNG o WEBP.");if(file.size>5*1024*1024)throw Error("La imagen no puede superar los 5 MB.");if(!CLOUDINARY_CLOUD_NAME||CLOUDINARY_CLOUD_NAME==="TU_CLOUD_NAME"||!CLOUDINARY_UPLOAD_PRESET||CLOUDINARY_UPLOAD_PRESET==="TU_UPLOAD_PRESET")throw Error("Falta conectar Cloudinary. Estamos terminando la configuración.");const form=new FormData();form.append("file",file);form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);form.append("folder",`fans-del-padel/${folder}`);const response=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`,{method:"POST",body:form});const data=await response.json().catch(()=>({}));if(!response.ok||!data.secure_url)throw Error(data.error?.message||"Cloudinary no pudo guardar la imagen. Revisá el preset de carga.");return data.secure_url}
 const imageMarkup=url=>url?`<img src="${esc(url)}" alt="Imagen compartida" loading="lazy" style="display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:12px;margin:10px 0">`:"";
 // Compartir contenido en Instagram: genera una placa de marca y abre el menú nativo del dispositivo.
 const siteUrl=()=>new URL("./",window.location.href).href;
