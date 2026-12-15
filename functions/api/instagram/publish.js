@@ -1,6 +1,6 @@
 const PROJECT_ID = "fan-del-padel";
 const ADMIN_EMAIL = "bedinifranciscoezequiel@gmail.com";
-const GRAPH_VERSION = "v27.0";
+const GRAPH_HOST = "https://graph.instagram.com";
 let jwksCache = null;
 let jwksFetchedAt = 0;
 
@@ -57,7 +57,7 @@ export async function onRequestPost({ request, env }) {
     if (!connection.access_token || !connection.instagram_account_id || connection.username?.toLowerCase() !== "padelcordobaoficial") {
       return json({ ok: false, error: "La cuenta conectada no es @padelcordobaoficial." }, 409);
     }
-    const createUrl = "https://graph.facebook.com/" + GRAPH_VERSION + "/" + encodeURIComponent(connection.instagram_account_id) + "/media";
+    const createUrl = GRAPH_HOST + "/" + encodeURIComponent(connection.instagram_account_id) + "/media";
     const createBody = new URLSearchParams({ image_url: imageUrl, caption, access_token: connection.access_token });
     const createdResponse = await fetch(createUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: createBody });
     const created = await createdResponse.json();
@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
       return json({ ok: false, error: created.error?.message || "Meta no pudo crear el contenido." }, 502);
     }
     const publishBody = new URLSearchParams({ creation_id: created.id, access_token: connection.access_token });
-    const publishedResponse = await fetch("https://graph.facebook.com/" + GRAPH_VERSION + "/" + encodeURIComponent(connection.instagram_account_id) + "/media_publish", {
+    const publishedResponse = await fetch(GRAPH_HOST + "/" + encodeURIComponent(connection.instagram_account_id) + "/media_publish", {
       method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: publishBody
     });
     const published = await publishedResponse.json();
