@@ -283,6 +283,16 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
  </div>
  <div id="comunidad" class="view"><div class="card"><div class="eyebrow">Somos fans</div><h2>Tu perfil</h2><p class="muted">Completá tu presentación para que la comunidad sepa desde dónde seguís el pádel.</p><input id="profileName" placeholder="Nombre o apodo"><input id="profileCity" placeholder="Ciudad / país"><input id="profileFavorite" placeholder="Jugador/a favorito/a"><button class="btn gold" id="saveProfile">Guardar perfil</button><div id="profileMsg" class="muted small"></div></div><div class="card"><h3>⭐ Fans más activos</h3><p class="muted small">Participación reciente en publicaciones, comentarios, debates y desafíos.</p><div id="activeFans"><p class="muted small">Calculando actividad...</p></div></div><div class="card"><h3>Reglas de convivencia</h3><p class="muted">Respeto entre hinchas, debate sin agresiones, información chequeada y cero discriminación. Cuidemos el deporte que nos reúne.</p></div></div>
  <div id="admin" class="view"><div class="card admin-box"><div class="eyebrow">Panel privado</div><h2>Administración</h2><p class="muted">Desde acá podés publicar noticias, cargar torneos y actualizar rankings. Solo la cuenta administradora autorizada puede guardar estos contenidos.</p><div class="notice" id="adminStatus">Verificando permisos...</div></div>
+  <div class="card" id="instagramPublisher">
+   <h3>Instagram · Publicación directa</h3>
+   <p class="muted small">Vinculá la cuenta profesional @padelcordobaoficial para publicar desde Fans del Pádel.</p>
+   <div class="notice" id="instagramConnectionStatus">Consultando conexión...</div>
+   <div class="row">
+    <button class="btn gold" id="connectInstagram" type="button">Conectar Instagram</button>
+    <button class="btn" id="refreshInstagramStatus" type="button">Verificar conexión</button>
+   </div>
+   <p class="muted small">La autorización se realiza en Meta. Fans del Pádel no guarda tu contraseña de Instagram.</p>
+  </div>
   <div class="card"><h3>Publicar noticia</h3><input id="newsTitle" placeholder="Título"><textarea id="newsBody" placeholder="Texto de la noticia"></textarea><input id="newsSource" placeholder="Fuente o enlace (opcional)"><button class="btn gold" id="addNews">Publicar noticia</button></div>
   <div class="card"><h3>Agregar torneo</h3><input id="tourTitle" placeholder="Nombre del torneo"><div class="row"><input id="tourDate" type="date"><input id="tourPlace" placeholder="Sede / ciudad"></div><input id="tourCategory" placeholder="Categoría / circuito"><button class="btn gold" id="addTournament">Guardar torneo</button></div>
   <div class="card"><h3>Actualizar ranking</h3><input id="rankTitle" placeholder="Ej. Ranking masculino Premier Padel"><textarea id="rankData" placeholder="Pegá las posiciones, una por línea. Ej.: 1. Jugador A — 12000 pts"></textarea><button class="btn gold" id="addRanking">Publicar ranking</button></div>
@@ -318,7 +328,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
   <button class="btn gold" id="authSubmit" style="width:100%;margin-top:8px">Ingresar</button><p id="authError" class="small" style="color:#ffb6a8"></p>
  </div>
 </div>
-<script type="module" src="app.js?v=20261214-copy2"></script>
+<script type="module" src="app.js?v=20261214-instagram1"></script>
 <script>
   // Medición de secciones y acciones comerciales sin recopilar datos personales.
   document.addEventListener('click', function (event) {
