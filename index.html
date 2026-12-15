@@ -232,7 +232,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
 .ig-share-actions .ig-share{flex:1 1 190px;min-height:42px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(232,184,63,.16),rgba(22,124,128,.12));color:var(--text);font-weight:700;font-size:13px;padding:10px 12px}
 .ig-share-actions .ig-share:disabled{opacity:.55}
 
-</style>
+.image-preview{margin:8px 0 12px}.image-preview img{display:block;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid var(--line)}\n</style>
 
 <style> .ig-share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ig-share{font-size:.9rem}.share-target-highlight{outline:3px solid #e8b83f;box-shadow:0 0 0 6px rgba(232,184,63,.18);transition:all .3s}</style>
 
@@ -293,9 +293,9 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
    </div>
    <p class="muted small">La autorización se realiza en Meta. Fans del Pádel no guarda tu contraseña de Instagram.</p>
   </div>
-  <div class="card"><h3>Publicar noticia</h3><input id="newsTitle" placeholder="Título"><textarea id="newsBody" placeholder="Texto de la noticia"></textarea><input id="newsSource" placeholder="Fuente o enlace (opcional)"><button class="btn gold" id="addNews">Publicar noticia</button></div>
-  <div class="card"><h3>Agregar torneo</h3><input id="tourTitle" placeholder="Nombre del torneo"><div class="row"><input id="tourDate" type="date"><input id="tourPlace" placeholder="Sede / ciudad"></div><input id="tourCategory" placeholder="Categoría / circuito"><button class="btn gold" id="addTournament">Guardar torneo</button></div>
-  <div class="card"><h3>Actualizar ranking</h3><input id="rankTitle" placeholder="Ej. Ranking masculino Premier Padel"><textarea id="rankData" placeholder="Pegá las posiciones, una por línea. Ej.: 1. Jugador A — 12000 pts"></textarea><button class="btn gold" id="addRanking">Publicar ranking</button></div>
+  <div class="card"><h3>Publicar noticia</h3><input id="newsTitle" placeholder="Título"><textarea id="newsBody" placeholder="Texto de la noticia"></textarea><input id="newsSource" placeholder="Fuente o enlace (opcional)"><label for="newsImage" class="muted small">Foto principal (opcional)</label><input id="newsImage" type="file" accept="image/jpeg,image/png,image/webp"><div id="newsImagePreview" class="image-preview"></div><button class="btn gold" id="addNews">Publicar noticia</button></div>
+  <div class="card"><h3>Agregar torneo</h3><input id="tourTitle" placeholder="Nombre del torneo"><div class="row"><input id="tourDate" type="date"><input id="tourPlace" placeholder="Sede / ciudad"></div><input id="tourCategory" placeholder="Categoría / circuito"><label for="tourImage" class="muted small">Flyer o foto del torneo (opcional)</label><input id="tourImage" type="file" accept="image/jpeg,image/png,image/webp"><div id="tourImagePreview" class="image-preview"></div><button class="btn gold" id="addTournament">Guardar torneo</button></div>
+  <div class="card"><h3>Actualizar ranking</h3><input id="rankTitle" placeholder="Ej. Ranking masculino Premier Padel"><textarea id="rankData" placeholder="Pegá las posiciones, una por línea. Ej.: 1. Jugador A — 12000 pts"></textarea><label for="rankImage" class="muted small">Placa o foto del ranking (opcional)</label><input id="rankImage" type="file" accept="image/jpeg,image/png,image/webp"><div id="rankImagePreview" class="image-preview"></div><button class="btn gold" id="addRanking">Publicar ranking</button></div>
   <div class="card"><h3>Crear encuesta</h3><input id="pollQuestion" placeholder="Pregunta de la encuesta"><input id="pollOptions" placeholder="Opciones separadas por punto y coma (;)" ><button class="btn gold" id="addPoll">Publicar encuesta</button></div>
   <div class="card"><h3>Crear pronóstico</h3><input id="predictionQuestion" placeholder="Ej. ¿Quién gana la final?"><input id="predictionOptions" placeholder="Opciones separadas por punto y coma (;)" ><button class="btn gold" id="addPrediction">Publicar pronóstico</button></div>
   <div class="card"><h3>Abrir debate</h3><input id="debateQuestion" placeholder="Tema o pregunta para debatir"><button class="btn gold" id="addDebate">Abrir debate</button></div>
