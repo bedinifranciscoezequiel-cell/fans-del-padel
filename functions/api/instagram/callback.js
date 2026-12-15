@@ -15,51 +15,58 @@ export async function onRequestGet({ request, env }) {
   const state = url.searchParams.get("state");
   const expectedState = cookieValue(request, "instagram_oauth_state");
   const clearCookie = "instagram_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/api/instagram; Max-Age=0";
-
-  if (url.searchParams.has("error")) return page("Meta canceló o rechazó la autorización.", false, { "Set-Cookie": clearCookie });
+  if (url.searchParams.has("error")) return page("Instagram rechazó la autorización. Revisá que el producto Instagram API with Instagram Login esté agregado y configurado en Meta.", false, { "Set-Cookie": clearCookie });
   if (!code || !state || !expectedState || state !== expectedState) {
     return page("La verificación de seguridad venció o no coincide. Volvé a iniciar la conexión desde Fans del Pádel.", false, { "Set-Cookie": clearCookie });
   }
   if (!env.INSTAGRAM_CLIENT_ID || !env.INSTAGRAM_APP_SECRET || !env.INSTAGRAM_REDIRECT_URI || !env.INSTAGRAM_KV) {
     return page("Falta configurar en Cloudflare el secreto de Meta o el almacenamiento seguro INSTAGRAM_KV.", false, { "Set-Cookie": clearCookie });
   }
-
   try {
-    const tokenUrl = new URL("https://graph.facebook.com/v27.0/oauth/access_token");
-    tokenUrl.search = new URLSearchParams({
+    const form = new URLSearchParams({
       client_id: env.INSTAGRAM_CLIENT_ID,
       client_secret: env.INSTAGRAM_APP_SECRET,
+      grant_type: "authorization_code",
       redirect_uri: env.INSTAGRAM_REDIRECT_URI,
       code
-    }).toString();
-
-    const tokenResponse = await fetch(tokenUrl);
+    });
+    const tokenResponse = await fetch("https://api.instagram.com/oauth/access_token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form
+    });
     const tokenData = await tokenResponse.json();
-    if (!tokenResponse.ok || !tokenData.access_token) {
-      return page("Meta no aceptó el intercambio de autorización. Revisá la clave secreta y la configuración de inicio de sesión.", false, { "Set-Cookie": clearCookie });
+    if (!tokenResponse.ok || !tokenData.access_token || !tokenData.user_id) {
+      return page("Instagram no aceptó el intercambio del código. Verificá el producto Instagram Login y el URI de redirección configurado en Meta.", false, { "Set-Cookie": clearCookie });
     }
-
-    const accountsUrl = new URL("https://graph.facebook.com/v27.0/me/assigned_instagram_accounts");
-    accountsUrl.search = new URLSearchParams({ fields: "id,username", limit: "100", access_token: tokenData.access_token }).toString();
-    const accountsResponse = await fetch(accountsUrl);
-    const accountsData = await accountsResponse.json();
-    if (!accountsResponse.ok || !Array.isArray(accountsData.data) || accountsData.data.length === 0) {
-      return page("La autorización se completó, pero Meta no entregó ninguna cuenta profesional de Instagram. Hay que revisar los activos y permisos de la configuración de acceso.", false, { "Set-Cookie": clearCookie });
+    const longUrl = new URL("https://graph.instagram.com/access_token");
+    longUrl.search = new URLSearchParams({
+      grant_type: "ig_exchange_token",
+      client_secret: env.INSTAGRAM_APP_SECRET,
+      access_token: tokenData.access_token
+    }).toString();
+    const longResponse = await fetch(longUrl);
+    const longData = await longResponse.json();
+    if (!longResponse.ok || !longData.access_token) {
+      return page("Instagram autorizó la cuenta, pero no se pudo obtener el token de larga duración. Volvé a conectar e intentá otra vez.", false, { "Set-Cookie": clearCookie });
     }
-
-    const selected = accountsData.data.find(account => (account.username || "").toLowerCase() === "padelcordobaoficial");
-    if (!selected) {
-      return page("Meta autorizó el acceso, pero no encontramos @padelcordobaoficial entre las cuentas asignadas a la empresa. No vinculamos otra cuenta por error.", false, { "Set-Cookie": clearCookie });
+    const profileUrl = new URL("https://graph.instagram.com/me");
+    profileUrl.search = new URLSearchParams({ fields: "user_id,username", access_token: longData.access_token }).toString();
+    const profileResponse = await fetch(profileUrl);
+    const profile = await profileResponse.json();
+    if (!profileResponse.ok || !profile.user_id || (profile.username || "").toLowerCase() !== "padelcordobaoficial") {
+      return page("Se autorizó Instagram, pero la cuenta devuelta no es @padelcordobaoficial. No vinculamos otra cuenta por error.", false, { "Set-Cookie": clearCookie });
     }
-    const record = {
-      access_token: tokenData.access_token,
-      instagram_account_id: selected.id,
-      username: selected.username || "",
-      connected_at: new Date().toISOString()
-    };
-    await env.INSTAGRAM_KV.put("instagram_connection", JSON.stringify(record));
-    return page("La cuenta @" + (record.username || "Instagram") + " quedó vinculada correctamente.", true, { "Set-Cookie": clearCookie });
+    await env.INSTAGRAM_KV.put("instagram_connection", JSON.stringify({
+      access_token: longData.access_token,
+      instagram_account_id: profile.user_id,
+      username: profile.username,
+      connected_at: new Date().toISOString(),
+      token_expires_in: longData.expires_in || null,
+      api: "instagram_login"
+    }));
+    return page("La cuenta @" + profile.username + " quedó vinculada correctamente.", true, { "Set-Cookie": clearCookie });
   } catch {
-    return page("Ocurrió un error de conexión. No se guardaron credenciales incompletas.", false, { "Set-Cookie": clearCookie });
+    return page("Ocurrió un error al completar la conexión con Instagram. No se guardaron credenciales incompletas.", false, { "Set-Cookie": clearCookie });
   }
 }
