@@ -4,9 +4,9 @@ function cookieValue(request, name) {
   return match ? decodeURIComponent(match[1]) : "";
 }
 
-function page(message, ok = false) {
+function page(message, ok = false, extraHeaders = {}) {
   const color = ok ? "#18794e" : "#b42318";
-  return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fans del Pádel</title><body style="font-family:system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#182230"><h2 style="color:${color}">${ok ? "Instagram conectado" : "No se pudo conectar Instagram"}</h2><p>${message}</p><p>Podés cerrar esta ventana y volver a Fans del Pádel.</p></body></html>`, { status: ok ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+  return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fans del Pádel</title><body style="font-family:system-ui;max-width:560px;margin:12vh auto;padding:24px;color:#182230"><h2 style="color:${color}">${ok ? "Instagram conectado" : "No se pudo conectar Instagram"}</h2><p>${message}</p><p>Podés cerrar esta ventana y volver a Fans del Pádel.</p></body></html>`, { status: ok ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", ...extraHeaders } });
 }
 
 export async function onRequestGet({ request, env }) {
@@ -16,12 +16,12 @@ export async function onRequestGet({ request, env }) {
   const expectedState = cookieValue(request, "instagram_oauth_state");
   const clearCookie = "instagram_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/api/instagram; Max-Age=0";
 
-  if (url.searchParams.has("error")) return new Response(page("Meta canceló o rechazó la autorización."), { headers: { "Set-Cookie": clearCookie } });
+  if (url.searchParams.has("error")) return page("Meta canceló o rechazó la autorización.", false, { "Set-Cookie": clearCookie });
   if (!code || !state || !expectedState || state !== expectedState) {
-    return new Response(page("La verificación de seguridad venció o no coincide. Volvé a iniciar la conexión desde Fans del Pádel."), { headers: { "Set-Cookie": clearCookie } });
+    return page("La verificación de seguridad venció o no coincide. Volvé a iniciar la conexión desde Fans del Pádel.", false, { "Set-Cookie": clearCookie });
   }
   if (!env.INSTAGRAM_CLIENT_ID || !env.INSTAGRAM_APP_SECRET || !env.INSTAGRAM_REDIRECT_URI || !env.INSTAGRAM_KV) {
-    return new Response(page("Falta configurar en Cloudflare el secreto de Meta o el almacenamiento seguro INSTAGRAM_KV."), { headers: { "Set-Cookie": clearCookie } });
+    return page("Falta configurar en Cloudflare el secreto de Meta o el almacenamiento seguro INSTAGRAM_KV.", false, { "Set-Cookie": clearCookie });
   }
 
   try {
@@ -36,7 +36,7 @@ export async function onRequestGet({ request, env }) {
     const tokenResponse = await fetch(tokenUrl);
     const tokenData = await tokenResponse.json();
     if (!tokenResponse.ok || !tokenData.access_token) {
-      return new Response(page("Meta no aceptó el intercambio de autorización. Revisá la clave secreta y la configuración de inicio de sesión."), { headers: { "Set-Cookie": clearCookie } });
+      return page("Meta no aceptó el intercambio de autorización. Revisá la clave secreta y la configuración de inicio de sesión.", false, { "Set-Cookie": clearCookie });
     }
 
     const accountsUrl = new URL("https://graph.facebook.com/v27.0/me/assigned_instagram_accounts");
@@ -44,12 +44,12 @@ export async function onRequestGet({ request, env }) {
     const accountsResponse = await fetch(accountsUrl);
     const accountsData = await accountsResponse.json();
     if (!accountsResponse.ok || !Array.isArray(accountsData.data) || accountsData.data.length === 0) {
-      return new Response(page("La autorización se completó, pero Meta no entregó ninguna cuenta profesional de Instagram. Hay que revisar los activos y permisos de la configuración de acceso."), { headers: { "Set-Cookie": clearCookie } });
+      return page("La autorización se completó, pero Meta no entregó ninguna cuenta profesional de Instagram. Hay que revisar los activos y permisos de la configuración de acceso.", false, { "Set-Cookie": clearCookie });
     }
 
     const selected = accountsData.data.find(account => (account.username || "").toLowerCase() === "padelcordobaoficial");
     if (!selected) {
-      return new Response(page("Meta autorizó el acceso, pero no encontramos @padelcordobaoficial entre las cuentas asignadas a la empresa. No vinculamos otra cuenta por error."), { headers: { "Set-Cookie": clearCookie } });
+      return page("Meta autorizó el acceso, pero no encontramos @padelcordobaoficial entre las cuentas asignadas a la empresa. No vinculamos otra cuenta por error.", false, { "Set-Cookie": clearCookie });
     }
     const record = {
       access_token: tokenData.access_token,
@@ -58,8 +58,8 @@ export async function onRequestGet({ request, env }) {
       connected_at: new Date().toISOString()
     };
     await env.INSTAGRAM_KV.put("instagram_connection", JSON.stringify(record));
-    return new Response(page("La cuenta @" + (record.username || "Instagram") + " quedó vinculada correctamente.", true), { headers: { "Set-Cookie": clearCookie } });
+    return page("La cuenta @" + (record.username || "Instagram") + " quedó vinculada correctamente.", true, { "Set-Cookie": clearCookie });
   } catch {
-    return new Response(page("Ocurrió un error de conexión. No se guardaron credenciales incompletas."), { headers: { "Set-Cookie": clearCookie } });
+    return page("Ocurrió un error de conexión. No se guardaron credenciales incompletas.", false, { "Set-Cookie": clearCookie });
   }
 }
