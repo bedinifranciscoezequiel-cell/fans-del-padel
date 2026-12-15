@@ -1,33 +1,44 @@
-CONFIGURACIÓN DE INSTAGRAM LOGIN — FANS DEL PÁDEL
+CONFIGURACIÓN DE INSTAGRAM — FANS DEL PÁDEL
+Método correcto para esta aplicación: Instagram API con Facebook Login for Business (Unified Login).
+NO usar “API setup with Instagram Login”: Meta indica que no está disponible para esta aplicación.
 
-La integración de publicación fue migrada a Instagram API with Instagram Login. Ya NO utiliza Facebook Login for Business ni el config_id anterior.
+DATOS YA CONFIGURADOS
+- Meta App ID: 1480571040133519
+- Unified Login configuration ID usado por el código: 1105064789249693
+- Sitio: https://fans-del-padel.pages.dev
+- Callback exacto: https://fans-del-padel.pages.dev/api/instagram/callback
+- Cloudflare KV binding: INSTAGRAM_KV (namespace FansDelPadelInstagram)
 
-EN META (configuración inicial)
-1. Abrir la app Fans del Pádel: https://developers.facebook.com/apps/1480571040133519/
-2. Agregar el producto "Instagram" / "Instagram API with Instagram Login" (no Facebook Login).
-3. En la configuración de Instagram Login, registrar este URI exacto:
-   https://fans-del-padel.pages.dev/api/instagram/callback
-4. Habilitar instagram_business_basic e instagram_business_content_publish.
-5. Copiar el Instagram App ID y el Instagram App Secret que muestra la configuración de Instagram Login. No asumir que son las credenciales generales de Facebook de la app.
+CÓDIGO
+- functions/api/instagram/login.js inicia OAuth en facebook.com/dialog/oauth usando client_id y config_id.
+- functions/api/instagram/callback.js intercambia el código en graph.facebook.com y consulta /me/assigned_instagram_accounts.
+- functions/api/instagram/publish.js publica mediante graph.facebook.com.
+- El endpoint assigned_instagram_accounts existe en Graph API v27.0. No cambiarlo por una ruta de Instagram Login.
 
-EN CLOUDFLARE PAGES
-Proyecto: fans-del-padel
-Mantener el binding KV:
-- Variable name: INSTAGRAM_KV
-- Namespace: FansDelPadelInstagram
+REVISIÓN EN META (NO CAMBIAR CREDENCIALES DE CLOUDFLARE)
+1. En el panel de la app, abrir “Revisión de la app” > “Permisos y funciones”.
+2. Buscar public_profile y comprobar si tiene “Acceso avanzado”. Facebook Login for Business puede requerir acceso avanzado a public_profile para que usuarios externos a los roles de la app puedan iniciar sesión.
+3. Revisar también que la configuración de Facebook Login for Business/Unified Login con ID 1105064789249693 siga activa y que incluya la cuenta profesional correcta como activo y los permisos de Instagram necesarios para esta integración (instagram_basic e instagram_content_publish).
+4. No crear otra configuración ni cambiar el ID sin confirmar primero qué configuración está activa.
 
-En Settings > Variables and Secrets, configurar:
-- INSTAGRAM_CLIENT_ID = Instagram App ID del producto Instagram Login
-- INSTAGRAM_APP_SECRET = Instagram App Secret del producto Instagram Login
+CLOUDFLARE
+No recrear variables ni KV. Ya estaban configurados:
+- INSTAGRAM_CLIENT_ID = 1480571040133519
+- INSTAGRAM_APP_SECRET = secreto de Meta (no compartir)
 - INSTAGRAM_REDIRECT_URI = https://fans-del-padel.pages.dev/api/instagram/callback
+- INSTAGRAM_KV = FansDelPadelInstagram
 
-No publicar ni enviar el App Secret por chat o GitHub. Guardar y hacer un nuevo deploy de Pages.
+ERROR ACTUAL
+Meta muestra antes de volver al callback:
+“Facebook Login is currently unavailable for this app, since we are updating additional details for this app. Please try again later.”
+Ese rechazo sucede en la pantalla de Meta antes de que el código callback pueda ejecutarse. Por eso cambiar callback o publicación no resuelve ese bloqueo de autorización.
 
-PRUEBA
-1. Entrar a https://fans-del-padel.pages.dev/ como administrador.
-2. Administración > Instagram · Publicación directa.
-3. Conectar Instagram y autorizar @padelcordobaoficial.
-4. Confirmar que el panel indique la cuenta conectada.
-5. Probar con una imagen propia y un texto breve.
+PRUEBA DESPUÉS DE QUE META HABILITE EL LOGIN
+1. Abrir https://fans-del-padel.pages.dev/api/instagram/status
+2. Iniciar conexión desde el panel de administración.
+3. Autorizar @padelcordobaoficial.
+4. Confirmar status connected.
+5. Probar publicación con una imagen HTTPS pública y texto breve.
 
-Esta versión publica imágenes en el feed. No habilita historias, reels ni carruseles.
+ALCANCE
+La integración actual está preparada para publicar imágenes en el feed. No asumir soporte para historias, reels ni carruseles.
