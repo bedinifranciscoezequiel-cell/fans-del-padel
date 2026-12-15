@@ -47,7 +47,10 @@ export async function onRequestGet({ request, env }) {
       return new Response(page("La autorización se completó, pero Meta no entregó ninguna cuenta profesional de Instagram. Hay que revisar los activos y permisos de la configuración de acceso."), { headers: { "Set-Cookie": clearCookie } });
     }
 
-    const selected = accountsData.data[0];
+    const selected = accountsData.data.find(account => (account.username || "").toLowerCase() === "padelcordobaoficial");
+    if (!selected) {
+      return new Response(page("Meta autorizó el acceso, pero no encontramos @padelcordobaoficial entre las cuentas asignadas a la empresa. No vinculamos otra cuenta por error."), { headers: { "Set-Cookie": clearCookie } });
+    }
     const record = {
       access_token: tokenData.access_token,
       instagram_account_id: selected.id,
