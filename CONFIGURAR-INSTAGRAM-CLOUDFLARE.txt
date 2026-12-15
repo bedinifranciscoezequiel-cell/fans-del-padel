@@ -1,39 +1,33 @@
-CONFIGURACIÓN FINAL DE INSTAGRAM EN CLOUDFLARE PAGES
+CONFIGURACIÓN DE INSTAGRAM LOGIN — FANS DEL PÁDEL
 
-El código ya está preparado para conectar y publicar una imagen en el feed de @padelcordobaoficial. Para que las funciones de servidor puedan guardar el token de forma privada, el proyecto necesita una vinculación KV y un secreto de Meta.
+La integración de publicación fue migrada a Instagram API with Instagram Login. Ya NO utiliza Facebook Login for Business ni el config_id anterior.
 
-1) Crear el espacio KV
-- En Cloudflare, abrir Workers & Pages > KV.
-- Crear un namespace llamado FansDelPadelInstagram.
-- Abrir Workers & Pages > Pages > fans-del-padel > Settings > Bindings.
-- Add binding > KV namespace.
-- Variable name: INSTAGRAM_KV.
-- KV namespace: FansDelPadelInstagram.
-- Guardar y volver a desplegar el proyecto.
+EN META (configuración inicial)
+1. Abrir la app Fans del Pádel: https://developers.facebook.com/apps/1480571040133519/
+2. Agregar el producto "Instagram" / "Instagram API with Instagram Login" (no Facebook Login).
+3. En la configuración de Instagram Login, registrar este URI exacto:
+   https://fans-del-padel.pages.dev/api/instagram/callback
+4. Habilitar instagram_business_basic e instagram_business_content_publish.
+5. Copiar el Instagram App ID y el Instagram App Secret que muestra la configuración de Instagram Login. No asumir que son las credenciales generales de Facebook de la app.
 
-2) Agregar el secreto de Meta
-- En el mismo proyecto de Pages: Settings > Variables and Secrets.
-- Add variable > Secret.
-- Name: INSTAGRAM_APP_SECRET.
-- Value: App Secret de la aplicación Meta con ID 1480571040133519.
-- Guardar y volver a desplegar.
-- No colocar este valor en GitHub ni enviarlo por chat.
+EN CLOUDFLARE PAGES
+Proyecto: fans-del-padel
+Mantener el binding KV:
+- Variable name: INSTAGRAM_KV
+- Namespace: FansDelPadelInstagram
 
-3) Variables que ya utiliza el código
-- INSTAGRAM_CLIENT_ID = 1480571040133519
+En Settings > Variables and Secrets, configurar:
+- INSTAGRAM_CLIENT_ID = Instagram App ID del producto Instagram Login
+- INSTAGRAM_APP_SECRET = Instagram App Secret del producto Instagram Login
 - INSTAGRAM_REDIRECT_URI = https://fans-del-padel.pages.dev/api/instagram/callback
 
-4) Configuración de Meta
-- La configuración de inicio de sesión debe incluir permisos instagram_basic e instagram_content_publish.
-- La cuenta profesional @padelcordobaoficial debe estar asignada al portfolio empresarial que utiliza la aplicación.
-- El URI de retorno debe coincidir exactamente con:
-  https://fans-del-padel.pages.dev/api/instagram/callback
+No publicar ni enviar el App Secret por chat o GitHub. Guardar y hacer un nuevo deploy de Pages.
 
-5) Prueba
-- Iniciar sesión en Fans del Pádel con la cuenta administradora.
-- Abrir Administración > Instagram · Publicación directa.
-- Conectar Instagram y aceptar los permisos.
-- Confirmar que el panel muestra @padelcordobaoficial.
-- En una publicación, tocar Publicar en Instagram y confirmar.
+PRUEBA
+1. Entrar a https://fans-del-padel.pages.dev/ como administrador.
+2. Administración > Instagram · Publicación directa.
+3. Conectar Instagram y autorizar @padelcordobaoficial.
+4. Confirmar que el panel indique la cuenta conectada.
+5. Probar con una imagen propia y un texto breve.
 
-La publicación directa implementada es para imágenes en el feed. Historias, reels y carruseles no se consideran habilitados por esta versión.
+Esta versión publica imágenes en el feed. No habilita historias, reels ni carruseles.
