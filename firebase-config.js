@@ -14,5 +14,5 @@ export const firebaseConfig = {
 export const ADMIN_EMAIL = "bedinifranciscoezequiel@gmail.com";
 
 // Cloudinary: completar con el nombre de nube y el preset unsigned del plan gratuito.
-export const CLOUDINARY_CLOUD_NAME = "TU_CLOUD_NAME";
-export const CLOUDINARY_UPLOAD_PRESET = "TU_UPLOAD_PRESET";
+export const CLOUDINARY_CLOUD_NAME = "j5eul3dn";
+export const CLOUDINARY_UPLOAD_PRESET = "fansdelpadel_unsigned_2026";
