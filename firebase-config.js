@@ -12,3 +12,7 @@ export const firebaseConfig = {
 // IMPORTANTE: reemplazá este texto por el correo exacto con el que ingresás.
 // El mismo correo debe figurar en firestore.rules, en ADMIN_EMAIL.
 export const ADMIN_EMAIL = "bedinifranciscoezequiel@gmail.com";
+
+// Cloudinary: completar con el nombre de nube y el preset unsigned del plan gratuito.
+export const CLOUDINARY_CLOUD_NAME = "TU_CLOUD_NAME";
+export const CLOUDINARY_UPLOAD_PRESET = "TU_UPLOAD_PRESET";
