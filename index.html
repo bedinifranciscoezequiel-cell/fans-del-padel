@@ -462,7 +462,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .site-like-float .site-like-label{display:inline}
 }
 </style>
-\n<style id="fans-footer-credit">.site-footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 14px 30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.site-footer strong{color:var(--text);font-size:14px;letter-spacing:1.2px}.site-footer a{color:var(--teal);font-weight:800;text-decoration:none}.site-footer small{margin-top:3px;font-size:11px;opacity:.8}@media(max-width:780px){.site-footer{padding-bottom:24px}}</style>\n</head>
+\n<style id="fans-footer-credit">.site-footer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 14px 30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}.site-footer strong{color:var(--text);font-size:14px;letter-spacing:1.2px}.site-footer a{color:var(--teal);font-weight:800;text-decoration:none}.site-footer small{margin-top:3px;font-size:11px;opacity:.8}@media(max-width:780px){.site-footer{padding-bottom:24px}}</style>\n<style id="fans-instagram-hub">
+#instagram .ig-hub-hero{padding:clamp(20px,4vw,32px);background:linear-gradient(120deg,#102537,#16465a 65%,#087b7b);border-color:#176477}
+#instagram .ig-hub-hero h2{color:#f7fbff;font-size:clamp(23px,3vw,34px);margin:10px 0}
+#instagram .ig-hub-hero p{color:#d7e6ec;max-width:650px}
+#instagram .ig-hub-follow{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px}
+#instagram .ig-hub-feed{overflow:hidden}
+#instagram .ig-hub-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#instagram .ig-hub-heading h3{margin:5px 0 0;font-size:21px}
+#instagram .ig-hub-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#c7f000;color:#102535;font-size:27px;font-weight:900}
+#instagram .ig-hub-frame-wrap{width:100%;max-width:620px;margin:0 auto;min-height:560px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff}
+#instagram .ig-hub-frame-wrap iframe{display:block;width:100%;height:680px;border:0;background:#fff}
+#instagram .ig-hub-textlink{display:inline-block;margin-top:8px;color:var(--teal);font-weight:800;text-decoration:none}
+@media(max-width:780px){
+ #instagram .ig-hub-frame-wrap{min-height:520px}
+ #instagram .ig-hub-frame-wrap iframe{height:620px}
+ #instagram .ig-hub-follow{display:flex;width:100%;min-height:46px}
+}
+@media(min-width:781px){
+ #instagram .ig-hub-feed{padding:24px}
+ #instagram .ig-hub-frame-wrap iframe{height:740px}
+}
+</style>
+</head>
 <body>
 <header><div class="wrap">
  <div class="top">
@@ -470,7 +492,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="auth-actions"><button class="btn" id="themeToggle" type="button" aria-label="Cambiar tema">☀️ Claro</button><button class="btn" id="loginBtn">Ingresar</button><button class="btn gold" id="registerBtn">Crear cuenta</button><button class="btn hidden" id="logoutBtn">Salir</button></div>
  </div>
  <nav id="nav">
-  <button class="active" data-view="inicio">Inicio</button><button data-view="noticias">Noticias</button><button data-view="participar">Participar</button><button data-view="comunidad">Comunidad</button><button data-view="torneos">Torneos</button><button data-view="rankings">Rankings</button><button class="hidden" id="adminNav" data-view="admin">Administración</button>
+  <button class="active" data-view="inicio">Inicio</button><button data-view="noticias">Noticias</button><button data-view="participar">Participar</button><button data-view="comunidad">Comunidad</button><button data-view="torneos">Torneos</button><button data-view="rankings">Rankings</button><button data-view="instagram">Instagram</button><button class="hidden" id="adminNav" data-view="admin">Administración</button>
  </nav>
 </div></header>
 <main><section>
@@ -503,6 +525,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
    </div>
   </details>
   <div id="feed"></div>
+ </div>
+ <div id="instagram" class="view">
+  <div class="card ig-hub-hero">
+   <div class="eyebrow">También somos comunidad en redes</div>
+   <h2>Instagram de Pádel Córdoba Oficial</h2>
+   <p>Seguí las noticias, historias y novedades del pádel en nuestra cuenta oficial.</p>
+   <a class="btn gold ig-hub-follow" href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">◎ VISITAR @PADELCORDOBAOFICIAL</a>
+  </div>
+  <div class="card ig-hub-feed">
+   <div class="ig-hub-heading"><div><div class="eyebrow">Nuestro perfil</div><h3>@padelcordobaoficial</h3></div><span class="ig-hub-mark">◎</span></div>
+   <div class="ig-hub-frame-wrap">
+    <iframe title="Perfil de Instagram de Pádel Córdoba Oficial" src="https://www.instagram.com/padelcordobaoficial/embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   </div>
+   <p class="muted small">Instagram puede limitar la visualización integrada según el navegador o la sesión. Si no aparece el perfil, entrá directamente desde el botón de arriba.</p>
+   <a class="ig-hub-textlink" href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">Abrir perfil en Instagram ↗</a>
+  </div>
  </div>
  <div id="noticias" class="view"><div class="card"><div class="eyebrow">Actualidad</div><div id="newsList"></div></div></div>
  <div id="torneos" class="view"><div class="card"><div class="eyebrow">Agenda</div><h2>Torneos y calendario</h2><div id="tournamentList"></div></div></div>
@@ -548,6 +586,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  <button data-view="comunidad"><span>♙</span><small>Comunidad</small></button>
  <button data-view="torneos"><span>🏆</span><small>Torneos</small></button>
  <button data-view="rankings"><span>↗</span><small>Rankings</small></button>
+ <button data-view="instagram"><span>◎</span><small>Instagram</small></button>
  <button data-view="admin" id="mobileAdminNav" class="hidden"><span>⚙</span><small>Admin</small></button>
 </nav>
 <footer class="site-footer"><strong>FANS DEL PÁDEL</strong><span>Esta página pertenece a Francisco Bedini.</span><span>Un proyecto independiente para la comunidad del pádel.</span><span>Una comunidad acompañada por <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></span><small>© 2026 · Todos los derechos reservados.</small></footer>
