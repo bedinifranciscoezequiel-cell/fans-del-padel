@@ -406,6 +406,62 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 </style>
 
+
+<style id="fans-mobile-layout-fix">
+/* Corrección móvil: navegación compacta y botón de reacción fuera del contenido */
+@media(max-width:780px){
+  #mobileNav.mobile-nav{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;
+    padding:6px;
+    left:10px;
+    right:10px;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    border-radius:16px;
+  }
+  #mobileNav.mobile-nav button{
+    min-height:44px;
+    padding:4px 2px;
+    gap:1px;
+  }
+  #mobileNav.mobile-nav button span{font-size:18px;line-height:1.05}
+  #mobileNav.mobile-nav button small{font-size:10px;line-height:1.15;white-space:nowrap}
+  body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  main{padding-bottom:calc(138px + env(safe-area-inset-bottom))}
+  .site-like-float{
+    top:auto;
+    bottom:calc(126px + env(safe-area-inset-bottom));
+    right:10px;
+    width:44px;
+    height:44px;
+    justify-content:center;
+    padding:0;
+    gap:0;
+    border:1px solid #c7f000;
+    border-radius:50%;
+    box-shadow:0 4px 14px #0005;
+  }
+  .site-like-float .site-like-label{display:none}
+  .site-like-float .site-like-heart{font-size:19px}
+  .site-like-float .site-like-count{
+    position:absolute;
+    right:-4px;
+    top:-5px;
+    min-width:17px;
+    padding:3px 4px;
+    font-size:9px;
+  }
+}
+@media(max-width:380px){
+  #mobileNav.mobile-nav{left:7px;right:7px;gap:2px;padding:5px}
+  #mobileNav.mobile-nav button small{font-size:9px}
+}
+@media(min-width:781px){
+  #mobileNav{display:none!important}
+  .site-like-float{top:22%;bottom:auto;right:0;width:auto;height:auto;border-radius:14px 0 0 14px}
+  .site-like-float .site-like-label{display:inline}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap">
