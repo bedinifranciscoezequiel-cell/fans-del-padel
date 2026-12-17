@@ -282,6 +282,44 @@ footer{color:#8da9b8}
 </style>
 
 <style id="desktop-nav-no-duplicate">@media(min-width:781px){#inicio .home-shortcuts{display:none!important}}</style>
+<style id="fans-editorial-polish">
+/* Segunda etapa: jerarquía editorial y consistencia visual, sin alterar estructura ni formatos */
+#inicio .ig-card{display:flex;flex-direction:column;gap:10px;padding:17px 19px}
+#inicio .ig-card>p{margin:0}
+#inicio .signup-promo{position:relative;overflow:hidden;min-height:148px;padding:24px 26px}
+#inicio .signup-promo:after{content:"";position:absolute;right:-48px;top:-75px;width:220px;height:220px;border:1px solid #c7f00035;border-radius:50%;box-shadow:0 0 0 22px #c7f0000c,0 0 0 46px #13b8c80c;pointer-events:none}
+#inicio .signup-promo-copy,#inicio .signup-promo-button{position:relative;z-index:1}
+#inicio .home-highlights{align-items:stretch}
+.home-list-card{position:relative;overflow:hidden}
+.home-list-card>.eyebrow{color:#c7f000}
+.home-list-card h3{font-size:20px;letter-spacing:-.35px}
+.home-highlight-link{padding:12px 9px;border-radius:8px;transition:background .16s,color .16s}
+.home-highlight-link:hover{background:#c7f00012;color:#dfff35}
+#inicio .home-intro{border-left:4px solid #c7f000}
+#inicio .composer{border-color:#236176}
+#inicio .composer-summary{cursor:pointer}
+#newsList .item,#tournamentList .item,#rankingList .item{padding:20px 0;border-bottom:1px solid #21465a}
+#newsList .item>b,#tournamentList .item>b,#rankingList .item>b{display:block;font-size:clamp(18px,2vw,22px);line-height:1.25;letter-spacing:-.3px;color:#f4f8fb;margin:8px 0}
+#newsList .item>p,#tournamentList .item>p,#rankingList .item>p{font-size:15px;line-height:1.65;color:#c4d5de;margin:9px 0}
+#newsList .item>img,#tournamentList .item>img,#rankingList .item>img{display:block;width:100%;max-height:390px;object-fit:cover;border-radius:13px;border:1px solid #24536a;margin:0 0 13px}
+#newsList .item>small,#tournamentList .item>small,#rankingList .item>small{display:inline-flex;color:#dfff35;font-size:11px;font-weight:850;letter-spacing:.7px;text-transform:uppercase}
+#newsList .item .actions,#tournamentList .item .actions,#rankingList .item .actions{margin-top:14px}
+#comunidad>.card:first-child{border-top:3px solid #c7f000}
+#comunidad>.card:first-child h2{font-size:25px}
+#comunidad #profileName,#comunidad #profileCity,#comunidad #profileFavorite{margin-bottom:10px}
+#noticias>.card,#torneos>.card,#rankings>.card{padding:23px}
+#noticias>.card>.eyebrow,#torneos>.card>.eyebrow,#rankings>.card>.eyebrow{color:#c7f000}
+@media(max-width:780px){
+ #inicio .signup-promo{padding:19px}
+ #newsList .item,#tournamentList .item,#rankingList .item{padding:16px 0}
+ #newsList .item>img,#tournamentList .item>img,#rankingList .item>img{max-height:260px}
+ #noticias>.card,#torneos>.card,#rankings>.card{padding:17px}
+}
+[data-theme="light"] #newsList .item>b,[data-theme="light"] #tournamentList .item>b,[data-theme="light"] #rankingList .item>b{color:#172b38}
+[data-theme="light"] #newsList .item>p,[data-theme="light"] #tournamentList .item>p,[data-theme="light"] #rankingList .item>p{color:#405867}
+[data-theme="light"] #newsList .item>small,[data-theme="light"] #tournamentList .item>small,[data-theme="light"] #rankingList .item>small{color:#557500}
+[data-theme="light"] .home-list-card>.eyebrow{color:#557500}
+</style>
 </head>
 <body>
 <header><div class="wrap">
