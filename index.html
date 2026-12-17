@@ -233,6 +233,7 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
 .ig-share-actions .ig-share:disabled{opacity:.55}
 
 .image-preview{margin:8px 0 12px}.image-preview img{display:block;max-width:100%;max-height:220px;object-fit:contain;border-radius:12px;border:1px solid var(--line)}\n  .home-intro{padding:14px 18px;margin:0 0 16px;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:none;border-radius:14px}.home-intro .eyebrow{font-size:10px;letter-spacing:1.5px}.home-intro p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+  .home-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}.home-list-card{padding:16px;margin:0;background:var(--surface,#fff);border:1px solid var(--line);box-shadow:0 5px 18px #24344a0a}.home-list-card h3{font-size:17px;margin:7px 0 10px;color:var(--text,#172235)}.home-highlight-link{display:block;width:100%;padding:10px 0;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;color:var(--text,#172235);font:inherit;font-size:14px;font-weight:700;line-height:1.35;cursor:pointer}.home-highlight-link:first-child{border-top:0}.home-more{margin-top:8px;border:0;background:transparent;color:var(--teal,#12686c);font:inherit;font-size:13px;font-weight:800;padding:7px 0;cursor:pointer}.home-empty{font-size:13px;color:var(--muted)}@media(max-width:560px){.home-highlights{grid-template-columns:1fr;gap:10px}.home-list-card{padding:14px}}
 </style>
 
 <style> .ig-share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ig-share{font-size:.9rem}.share-target-highlight{outline:3px solid #e8b83f;box-shadow:0 0 0 6px rgba(232,184,63,.18);transition:all .3s}</style>
@@ -257,6 +258,10 @@ main{align-items:start}.view.show{animation:fadeIn .22s ease both}@keyframes fad
    <button class="shortcut" data-go="torneos"><span class="shortcut-icon">🏆</span><b>Agenda de torneos</b><small>Fechas y competencias</small></button>
    <button class="shortcut" data-go="rankings"><span class="shortcut-icon">↗</span><b>Rankings</b><small>Las posiciones</small></button>
    <button class="shortcut" data-go="participar"><span class="shortcut-icon">💬</span><b>Participá</b><small>Votá y debatí</small></button>
+  </div>
+  <div class="home-highlights">
+   <section class="card home-list-card"><div class="eyebrow">Lo último</div><h3>Últimas noticias</h3><div id="homeLatestNews"><p class="muted small">Cargando noticias...</p></div><button class="home-more" data-go="noticias">Ver todas las noticias →</button></section>
+   <section class="card home-list-card"><div class="eyebrow">Tu voz cuenta</div><h3>Encuestas</h3><div id="homeLatestPolls"><p class="muted small">Cargando encuestas...</p></div><button class="home-more" data-go="participar">Ver todas las encuestas →</button></section>
   </div>
   <div class="card home-intro"><div class="eyebrow">La comunidad del pádel</div><p>Opiniones, debates, actualidad, torneos y gente que comparte la misma pasión.</p></div>
   <details class="card composer" id="communityComposer">
