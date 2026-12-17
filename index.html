@@ -320,6 +320,92 @@ footer{color:#8da9b8}
 [data-theme="light"] #newsList .item>small,[data-theme="light"] #tournamentList .item>small,[data-theme="light"] #rankingList .item>small{color:#557500}
 [data-theme="light"] .home-list-card>.eyebrow{color:#557500}
 </style>
+
+<style id="fans-redesign-final">
+/* Pulido integral: portada, lectura editorial y comunidad. Solo presentación; no altera datos ni acciones. */
+:root{--fans-ink:#102535;--fans-teal:#0c7880;--fans-lime:#c7f000;--fans-line:#d9e4e9}
+body{letter-spacing:.005em}
+main{gap:22px}
+#inicio>.hero{min-height:235px;padding:clamp(24px,4vw,42px);border-radius:23px;background:linear-gradient(118deg,#102537 0%,#153d50 58%,#087b7b 100%);box-shadow:0 16px 36px #0c34401c}
+#inicio>.hero:after{width:230px;height:230px;right:-65px;top:-95px;border-width:2px;box-shadow:0 0 0 24px #ffffff08,0 0 0 52px #ffffff06}
+#inicio>.hero h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-1.3px;max-width:760px}
+#inicio>.hero p{max-width:680px;font-size:17px}
+#inicio .home-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#inicio .home-list-card{border-radius:19px;padding:21px;background:linear-gradient(145deg,#102a3c,#0c1d2a);border:1px solid #1c5061}
+#inicio .home-list-card h3{font-size:19px;color:#f4f8fb;margin:7px 0 13px}
+#inicio .home-list-card .eyebrow{color:var(--fans-lime)}
+#inicio .home-highlight-link{display:block;width:100%;text-align:left;padding:12px 13px;margin:7px 0;border:1px solid #29495a;border-radius:12px;background:#142f40;color:#f3f8fa;font:650 14px/1.4 inherit;cursor:pointer}
+#inicio .home-highlight-link:hover{border-color:var(--fans-lime);background:#19394a}
+#inicio .home-more{margin-top:12px;padding:8px 0;border:0;background:none;color:var(--fans-lime);font-weight:850}
+#inicio .home-intro{border-left:4px solid var(--fans-teal);background:#fff}
+#inicio .home-intro p{font-size:18px;line-height:1.6;font-weight:600;color:#263e4b}
+#inicio .composer{border:1px solid #b8d5d8;background:#f8fbfc}
+.composer-summary strong{letter-spacing:-.3px}
+#feed>article.card{padding:22px;border-radius:19px;border:1px solid #d9e4e9;box-shadow:0 8px 24px #18394a0c}
+#feed .posthead{padding-bottom:13px;border-bottom:1px solid #e8eef1}
+#feed .avatar{width:46px;height:46px;border-radius:15px;background:#dff0ef;color:#0c7076}
+#feed .postname{font-size:15px;color:#152e3c}
+#feed .posttext{font-size:16px;line-height:1.72;color:#263e4b;margin:17px 0}
+#feed article>img{display:block;max-width:100%;max-height:460px;object-fit:contain;margin:16px auto;border-radius:15px;background:#eef3f5}
+#feed .tag{background:#e3f1ef;color:#11666b;border-radius:7px;letter-spacing:.5px}
+#feed .actions{margin-top:16px;padding-top:13px}
+#feed .actions button{border-radius:9px;padding:9px 12px;background:#f0f5f6}
+#noticias>.card,#torneos>.card,#rankings>.card{border-radius:21px}
+#newsList .item,#tournamentList .item,#rankingList .item{padding:22px 4px;border-bottom:1px solid #e2e9ed}
+#newsList .item>b,#tournamentList .item>b,#rankingList .item>b{font-size:clamp(18px,2vw,22px);line-height:1.3;letter-spacing:-.45px;color:#132d3b}
+#newsList .item>p,#tournamentList .item>p,#rankingList .item>p{font-size:15px;line-height:1.72;color:#405766;margin:10px 0}
+#newsList .item>img,#tournamentList .item>img,#rankingList .item>img{display:block;width:auto;max-width:100%;max-height:440px;object-fit:contain;margin:15px auto 17px;border-radius:15px;background:#edf2f4}
+#newsList .item>small,#tournamentList .item>small,#rankingList .item>small{display:inline-block;margin:3px 0 8px;color:#537500;font-weight:850;letter-spacing:.65px}
+#newsList .item .ig-share-actions,#tournamentList .item .ig-share-actions,#rankingList .item .ig-share-actions{margin:12px 0}
+#comunidad>.card{border-radius:19px;padding:22px}
+#comunidad>.card:first-child{background:linear-gradient(145deg,#102a3c,#0d1d2a);border:1px solid #1b5363}
+#comunidad>.card:first-child h2,#comunidad>.card:first-child p{color:#f3f8fa}
+#comunidad>.card:first-child .eyebrow{color:var(--fans-lime)}
+#comunidad>.card:first-child input{background:#f8fbfc;color:#172b38;border-color:#cad9df}
+#comunidad #saveProfile{min-width:150px}
+#comunidad #profileMsg{margin-top:10px;font-weight:750;color:#c7f000}
+#comunidad #activeFans .item{padding:13px;border-radius:12px;background:#f1f6f7;margin:8px 0;border:1px solid #e0eaed}
+#participar>.card{border-radius:20px}
+#participar>.hero{background:linear-gradient(118deg,#102537,#13505d 70%,#087b7b)}
+#participar .choice{border:1px solid #e0e9ed}
+#torneos .item,#rankings .item{border-radius:13px}
+.sidebar .card{border-radius:18px}
+.sidebar .stat{border:1px solid #e0e9ed}
+button,.btn{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0e9aa0;outline-offset:2px}
+[data-theme="dark"] #inicio .home-intro{background:#172235;border-color:#167c80}
+[data-theme="dark"] #inicio .home-intro p{color:#e3edf3}
+[data-theme="dark"] #feed>article.card{background:#172235;border-color:#30485a}
+[data-theme="dark"] #feed .posthead{border-color:#30485a}
+[data-theme="dark"] #feed .postname,[data-theme="dark"] #feed .posttext{color:#edf4f7}
+[data-theme="dark"] #feed .avatar{background:#20434a;color:#b8ece4}
+[data-theme="dark"] #feed .actions button{background:#203448;color:#e6f0f4}
+[data-theme="dark"] #newsList .item>b,[data-theme="dark"] #tournamentList .item>b,[data-theme="dark"] #rankingList .item>b{color:#f0f6f8}
+[data-theme="dark"] #newsList .item>p,[data-theme="dark"] #tournamentList .item>p,[data-theme="dark"] #rankingList .item>p{color:#c0d0d8}
+[data-theme="dark"] #comunidad>.card:first-child{background:linear-gradient(145deg,#102a3c,#0d1d2a)}
+[data-theme="dark"] #comunidad #activeFans .item{background:#203448;border-color:#30485a}
+[data-theme="light"] #inicio .home-list-card{background:linear-gradient(145deg,#102a3c,#0c1d2a)}
+[data-theme="light"] #inicio .home-list-card h3{color:#f4f8fb}
+@media(max-width:780px){
+ #inicio>.hero{padding:23px 20px;min-height:0}
+ #inicio>.hero h2{font-size:29px;letter-spacing:-.8px}
+ #inicio>.hero p{font-size:15px}
+ #inicio .home-highlights{grid-template-columns:1fr;gap:11px}
+ #inicio .home-list-card{padding:17px}
+ #feed>article.card{padding:17px}
+ #feed .posttext{font-size:15px;line-height:1.65}
+ #feed article>img{max-height:330px}
+ #newsList .item>img,#tournamentList .item>img,#rankingList .item>img{max-height:300px}
+ #comunidad>.card{padding:18px}
+ #comunidad>.card:first-child h2{font-size:23px}
+}
+@media(max-width:380px){
+ #inicio>.hero h2{font-size:26px}
+ #inicio .home-list-card{padding:15px}
+ #feed>article.card{padding:14px}
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap">
