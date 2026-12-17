@@ -27,8 +27,28 @@ service cloud.firestore {
       }
     }
     match /profiles/{uid} {
-      allow read: if true;
-      allow create, update: if signedIn() && request.auth.uid == uid;
+      // Los perfiles no son públicos: solo el titular y administración pueden leerlos.
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      // Nunca guardar correos en el documento del perfil. La eliminación del campo
+      // email legado se permite durante la migración al iniciar sesión.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'city', 'favorite', 'createdAt', 'updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100
+        && request.resource.data.favorite is string
+        && request.resource.data.favorite.size() <= 100;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'city', 'favorite', 'createdAt', 'updatedAt'])
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'city', 'favorite', 'createdAt', 'updatedAt', 'email'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 100
+        && request.resource.data.favorite is string
+        && request.resource.data.favorite.size() <= 100;
       allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
     }
     match /news/{id} {
