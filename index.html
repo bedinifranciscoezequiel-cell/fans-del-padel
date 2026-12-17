@@ -571,6 +571,43 @@ textarea{line-height:1.5}
 }
 </style>
 
+
+<style id="fans-mobile-final-correction">
+@media(max-width:780px){
+ .top{min-height:64px!important;padding:7px 0!important;gap:7px!important}
+ .brand{gap:8px!important}
+ .brand img{width:46px!important;height:46px!important;flex-basis:46px!important}
+ .brand h1{font-size:17px!important;line-height:1.08!important}
+ .brand p{font-size:8px!important;letter-spacing:.8px!important;line-height:1.2!important}
+ .auth-actions{gap:5px!important;flex-wrap:nowrap!important}
+ .auth-actions .btn{min-height:40px!important;padding:7px 9px!important;font-size:12px!important;border-radius:11px!important;white-space:nowrap}
+ #mobileNav.mobile-nav{
+  display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;
+  gap:5px!important;left:8px!important;right:8px!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;
+  width:auto!important;height:76px!important;padding:6px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  border-radius:17px!important;scrollbar-width:none!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+ }
+ #mobileNav.mobile-nav::-webkit-scrollbar{display:none!important}
+ #mobileNav.mobile-nav button{flex:0 0 76px!important;width:76px!important;min-width:76px!important;min-height:62px!important;height:62px!important;padding:4px 2px!important;gap:2px!important;scroll-snap-align:start}
+ #mobileNav.mobile-nav button span{font-size:19px!important;line-height:1.1!important}
+ #mobileNav.mobile-nav button small{font-size:10px!important;line-height:1.1!important;white-space:nowrap!important}
+ body{padding-bottom:0!important}
+ main{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+ .site-like-float{right:12px!important;bottom:calc(94px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:54!important;padding:8px 10px!important;min-height:42px!important}
+ .site-like-label{display:none!important}
+ .site-like-heart{font-size:19px!important}
+ .site-like-count{font-size:10px!important;min-width:19px!important;padding:4px 5px!important}
+}
+@media(max-width:390px){
+ .brand h1{font-size:15px!important}
+ .brand p{font-size:7px!important}
+ .brand img{width:42px!important;height:42px!important;flex-basis:42px!important}
+ .auth-actions .btn{font-size:11px!important;padding:6px 7px!important}
+ #mobileNav.mobile-nav{left:6px!important;right:6px!important}
+ #mobileNav.mobile-nav button{flex-basis:70px!important;width:70px!important;min-width:70px!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap">
