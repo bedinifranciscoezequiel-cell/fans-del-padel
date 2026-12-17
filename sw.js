@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fans-del-padel-shell-v15';
+const CACHE_NAME = 'fans-del-padel-shell-v16';
 const APP_SHELL = [
   './',
   './index.html',
