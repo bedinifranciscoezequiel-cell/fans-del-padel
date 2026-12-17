@@ -27,7 +27,7 @@
     window.gtag("config","G-CEESBDBG70",{send_page_view:true});
   }
   window.trackFansEvent=function(eventName,params){
-    if(localStorage.getItem(key)==="accepted"&&typeof window.gtag==="function")window.gtag("event",eventName,params||{});
+    try{if(localStorage.getItem(key)==="accepted"&&typeof window.gtag==="function")window.gtag("event",eventName,params||{});}catch(e){}
   };
   window.setFansAnalyticsConsent=function(choice){
     try{localStorage.setItem(key,choice);}catch(e){}
@@ -743,7 +743,7 @@ textarea{line-height:1.5}
  <button data-view="instagram"><span>◎</span><small>Instagram</small></button>
  <button data-view="admin" id="mobileAdminNav" class="hidden"><span>⚙</span><small>Admin</small></button>
 </nav>
-<footer class="site-footer"><strong>FANS DEL PÁDEL</strong><span>Esta página pertenece a Francisco Bedini.</span><span>Un proyecto independiente para la comunidad del pádel.</span><span>Una comunidad acompañada por <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></span><small>© 2026 · Todos los derechos reservados.</small><span class="footer-legal"><a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a> · <a href="./eliminacion-de-datos.html">Eliminar mis datos</a></span></footer>
+<footer class="site-footer"><strong>FANS DEL PÁDEL</strong><span>Esta página pertenece a Francisco Bedini.</span><span>Un proyecto independiente para la comunidad del pádel.</span><span>Una comunidad acompañada por <a href="https://www.instagram.com/padelcordobaoficial/" target="_blank" rel="noopener noreferrer">@padelcordobaoficial</a></span><small>© 2026 · Todos los derechos reservados.</small><span class="footer-legal"><a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a> · <a href="./eliminacion-de-datos.html">Eliminar mis datos</a> · <a href="#" id="analyticsSettings">Preferencias de estadísticas</a></span></footer>
 
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:18px">
  <div class="card" style="width:min(440px,100%);background:#121d2d">
