@@ -10,17 +10,41 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>Fans del Pádel</title>
-<!-- Google Analytics 4: medición de audiencia de Fans del Pádel -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CEESBDBG70"></script>
+<!-- Analytics solo se carga si la persona lo acepta. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-CEESBDBG70', { send_page_view: true });
-  // Eventos agregados de navegación e interacción. No se envían nombres, correos ni textos escritos por usuarios.
-  window.trackFansEvent = function(eventName, params) {
-    if (typeof gtag === 'function') gtag('event', eventName, params || {});
+(function(){
+  const key="fans-analytics-consent";
+  function startAnalytics(){
+    if(window.__fansAnalyticsLoaded)return;
+    window.__fansAnalyticsLoaded=true;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    const script=document.createElement("script");
+    script.async=true;
+    script.src="https://www.googletagmanager.com/gtag/js?id=G-CEESBDBG70";
+    document.head.appendChild(script);
+    window.gtag("js",new Date());
+    window.gtag("config","G-CEESBDBG70",{send_page_view:true});
+  }
+  window.trackFansEvent=function(eventName,params){
+    if(localStorage.getItem(key)==="accepted"&&typeof window.gtag==="function")window.gtag("event",eventName,params||{});
   };
+  window.setFansAnalyticsConsent=function(choice){
+    try{localStorage.setItem(key,choice);}catch(e){}
+    const banner=document.getElementById("analyticsConsent");
+    if(banner)banner.hidden=true;
+    if(choice==="accepted")startAnalytics();
+  };
+  try{if(localStorage.getItem(key)==="accepted")startAnalytics();}catch(e){}
+  document.addEventListener("DOMContentLoaded",function(){
+    const banner=document.getElementById("analyticsConsent");
+    let choice=null;try{choice=localStorage.getItem(key);}catch(e){}
+    if(banner&&!choice)banner.hidden=false;
+    document.getElementById("analyticsAccept")?.addEventListener("click",()=>window.setFansAnalyticsConsent("accepted"));
+    document.getElementById("analyticsReject")?.addEventListener("click",()=>window.setFansAnalyticsConsent("rejected"));
+    document.getElementById("analyticsSettings")?.addEventListener("click",()=>{try{localStorage.removeItem(key);}catch(e){}if(banner)banner.hidden=false;});
+  });
+})();
 </script>
 <link rel="icon" href="logo-fans-del-padel.webp">
 <style>
@@ -765,4 +789,8 @@ textarea{line-height:1.5}
     });
   }
 </script>
-<button id="siteLikeButton" class="site-like-float" type="button" aria-pressed="false" aria-label="Me gusta esta página"><span class="site-like-heart">♥</span><span class="site-like-label">ME GUSTA</span><span id="siteLikeCount" class="site-like-count">…</span></button></body></html>
+<aside id="analyticsConsent" class="analytics-consent" hidden aria-label="Preferencias de privacidad">
+ <div><strong>Tu privacidad importa</strong><p>Usamos Google Analytics para conocer estadísticas generales de uso. No es necesario para utilizar la comunidad. Podés aceptar o rechazar esta medición.</p></div>
+ <div class="analytics-consent-actions"><button id="analyticsReject" type="button">Rechazar</button><button id="analyticsAccept" type="button">Aceptar estadísticas</button></div>
+</aside>
+<style>.analytics-consent{position:fixed;z-index:1000;left:14px;right:14px;bottom:14px;max-width:760px;margin:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 12px 40px #0008;display:flex;align-items:center;gap:18px;justify-content:space-between}.analytics-consent[hidden]{display:none}.analytics-consent p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.4}.analytics-consent-actions{display:flex;gap:8px;flex-shrink:0}.analytics-consent-actions button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel2);color:var(--text);font-weight:700}.analytics-consent-actions #analyticsAccept{background:var(--gold);color:#182230;border-color:var(--gold)}@media(max-width:600px){.analytics-consent{display:block}.analytics-consent-actions{margin-top:12px}.analytics-consent-actions button{flex:1}.site-footer .footer-legal{line-height:2}}</style><button id="siteLikeButton" class="site-like-float" type="button" aria-pressed="false" aria-label="Me gusta esta página"><span class="site-like-heart">♥</span><span class="site-like-label">ME GUSTA</span><span id="siteLikeCount" class="site-like-count">…</span></button></body></html>
