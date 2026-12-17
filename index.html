@@ -484,6 +484,93 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
  #instagram .ig-hub-frame-wrap iframe{height:740px}
 }
 </style>
+
+<style id="fans-visual-finish-2026">
+/* Capa final de diseño: jerarquía, legibilidad y consistencia */
+:root{--fans-ink:#102337;--fans-teal:#00aebe;--fans-lime:#c7f000;--fans-radius:20px}
+html{scroll-padding-top:120px}
+body{font-feature-settings:"ss01" on; text-rendering:optimizeLegibility}
+button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--fans-teal);outline-offset:3px}
+main{max-width:1240px;grid-template-columns:minmax(0,1fr) 292px;gap:24px;align-items:start}
+main>section{min-width:0}
+.sidebar{position:sticky;top:156px;align-self:start}
+.card{border-radius:var(--fans-radius);transition:border-color .18s,box-shadow .18s}
+.view>.card,.view>.hero{margin-bottom:18px}
+.view>.card>h2{letter-spacing:-.55px}
+#inicio .ig-card{background:linear-gradient(120deg,#102337,#163d51 68%,#126b70);border:1px solid #276276;color:#f7fbff}
+#inicio .ig-card .eyebrow{color:#d8ed59}
+#inicio .ig-card .ig-brand{color:#fff}
+#inicio .ig-card .ig-brand small{color:#d5e4eb}
+#inicio .ig-card>p{color:#d5e4eb}
+#inicio .ig-card .ig-arrow{background:var(--fans-lime);border-color:var(--fans-lime);color:#142333}
+.signup-promo{border-radius:20px;background:linear-gradient(115deg,#f4f8e7,#eaf5f3 75%,#e2f1f6);border-color:#d2e2a0}
+.signup-promo .eyebrow{color:#527000}
+.home-shortcuts{gap:13px}
+.shortcut{border-radius:18px;min-height:142px;padding:17px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.shortcut:hover{box-shadow:0 10px 24px #10233712}
+.shortcut-icon{background:#e6f5f2;color:#087d80}
+.home-highlights{align-items:stretch}
+.home-list-card{border-radius:18px;min-width:0}
+.home-highlight-link{overflow-wrap:anywhere}
+.posthead{min-width:0}.postname{overflow-wrap:anywhere}
+.posttext{overflow-wrap:anywhere}
+.item,.feature-block{overflow-wrap:anywhere}
+.actions button,.feature-actions .btn{min-height:40px}
+.btn{min-height:42px;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:active,nav button:active,.shortcut:active{transform:scale(.985)}
+input,textarea,select{min-height:45px}
+textarea{line-height:1.5}
+#instagram .ig-hub-frame-wrap{box-shadow:0 8px 24px #1023370c}
+.site-footer{display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.5}
+.site-footer strong{letter-spacing:2px;color:var(--text)}
+.site-like-float{top:auto;right:22px;bottom:22px;border:1px solid #b4d600;border-radius:999px;padding:11px 15px;background:#142b3c;box-shadow:0 8px 26px #07152235}
+.site-like-float:hover{transform:translateY(-2px)}
+[data-theme="dark"] #inicio .ig-card{background:linear-gradient(120deg,#102337,#163d51 68%,#126b70);border-color:#276276}
+[data-theme="dark"] .signup-promo{background:linear-gradient(115deg,#303719,#173b3b 75%,#183548);border-color:#60752b}
+[data-theme="dark"] .signup-promo .eyebrow{color:#d8ed59}
+[data-theme="dark"] .shortcut{background:#122b3e;border-color:#29475b}
+[data-theme="dark"] .shortcut-icon{background:#1c4144;color:#9ce3dc}
+[data-theme="dark"] .home-list-card{background:#122b3e;border-color:#29475b}
+[data-theme="dark"] .site-footer strong{color:#f4f8fb}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr) 250px;gap:16px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ html{scroll-padding-top:90px}
+ main{display:block;max-width:720px;margin:13px auto 22px;padding:0 13px calc(145px + env(safe-area-inset-bottom))}
+ .sidebar{position:static}
+ .sidebar .card{margin-bottom:13px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .shortcut{min-height:118px;padding:13px}
+ .home-highlights{grid-template-columns:1fr;gap:10px}
+ .home-list-card{padding:15px}
+ .view>.card,.view>.hero{margin-bottom:13px}
+ .site-like-float{right:14px;bottom:calc(119px + env(safe-area-inset-bottom));top:auto;padding:9px 12px;z-index:55}
+ #mobileNav.mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));padding:7px 6px;border-radius:18px}
+ #mobileNav.mobile-nav button{min-height:43px;padding:4px 1px;gap:1px}
+ #mobileNav.mobile-nav button span{font-size:18px}
+ #mobileNav.mobile-nav button small{font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
+ body{padding-bottom:0}
+ footer.site-footer{padding:15px 14px calc(18px + env(safe-area-inset-bottom))}
+ .ig-brand{flex-wrap:wrap}
+ .ig-arrow{margin-left:0}
+}
+@media(max-width:390px){
+ main{padding-left:10px;padding-right:10px}
+ .card{padding:15px}
+ .home-shortcuts{gap:8px}
+ .shortcut{min-height:112px;padding:11px}
+ #mobileNav.mobile-nav{left:6px;right:6px;gap:2px;padding:6px 4px}
+ #mobileNav.mobile-nav button small{font-size:9px}
+ .site-like-float{right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="wrap">
